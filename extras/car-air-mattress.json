@@ -1,0 +1,56 @@
+{
+  "handle": "car-air-mattress",
+  "title": "Car Air Mattress with Built-in Pump",
+  "seoTitle": "Car Air Mattress with Built-in Pump and Camping Light | ANTBOX",
+  "seoDescription": "Inflatable back-seat car mattress with a built-in wireless pump that inflates and deflates at one touch and doubles as a camping light. Flocked surface, pillow and seat-levelling cushion.",
+  "source": "Car-Air-Mattress-Landing.html (supplier landing page; copy, photos and videos imported 2026-12-04)",
+  "price": null,
+  "tagline": "Turn the back seat into a bed in minutes, for road trips, camping and long drives.",
+  "optionName": "Colour",
+  "variants": [
+    { "name": "Black with levelling pad", "swatch": "#1b1a19", "image": 0 },
+    { "name": "Black", "swatch": "#2b2a28", "image": 1 },
+    { "name": "Grey", "swatch": "#bcbcbc", "image": 2 },
+    { "name": "Beige", "swatch": "#d9c3a6", "image": 3 },
+    { "name": "Orange", "swatch": "#e07a2e", "image": 4 }
+  ],
+  "images": [
+    { "file": "mattress-01.jpg", "alt": "Black car air mattress inflated across a back seat, with the seat-levelling cushion and built-in pump controls" },
+    { "file": "mattress-02.jpg", "alt": "Black car air mattress with dimensions (130 x 83 cm, 12 cm thick), the camping light modes and the included pump, nozzles, repair kit and storage bag" },
+    { "file": "mattress-03.jpg", "alt": "Grey car air mattress with dimensions and the included accessories" },
+    { "file": "mattress-04.jpg", "alt": "Beige car air mattress with pillow and the included accessories" },
+    { "file": "mattress-05.jpg", "alt": "Orange car air mattress with pillow and the included accessories" }
+  ],
+  "videos": [
+    { "file": "reel-01.mp4", "title": "In the car", "text": "The bed set up across the back seat" },
+    { "file": "reel-02.mp4", "title": "One-touch setup", "text": "One button inflates it, the same button deflates it" },
+    { "file": "reel-03.mp4", "title": "Camping light", "text": "The pump doubles as a lamp, with an SOS flash" },
+    { "file": "reel-04.mp4", "title": "Comfort and fit", "text": "Flocked surface, room to sit up or lie down" },
+    { "file": "reel-05.mp4", "title": "Specs at a glance", "text": "Size, pump, light modes, fabric and colours" }
+  ],
+  "highlights": [
+    "Built-in wireless pump: one touch to inflate or deflate",
+    "Pump doubles as a camping light (130 LM, 310 LM and SOS)",
+    "Fits most back seats, with a cushion to level the seat gap",
+    "Soft flocked surface and a matching pillow"
+  ],
+  "features": [
+    { "title": "One button, both ways", "text": "The wireless pump sits in the base of the bed. Press once to inflate and again to deflate. No separate inflator to pack." },
+    { "title": "The pump is also a lamp", "text": "Lift it out for a 130 LM steady light, a brighter 310 LM mode or an SOS flash, handy once the car's lights are off at a campsite." },
+    { "title": "Sized for the back seat", "text": "The 130 x 83 cm bed is 12 cm thick and stands on legs that fill the footwell, so it sits level with the seat." },
+    { "title": "Levelling cushion included", "text": "A seat-levelling cushion fills the dip in the seat so the bed lies flat instead of sagging." },
+    { "title": "Flocked, not plasticky", "text": "Thick flocked fabric over PVC feels soft to lie on, resists moisture and wipes clean." },
+    { "title": "Packs away small", "text": "Deflate it, fold it flat and it goes back in its storage bag with the pump, nozzles and repair kit." }
+  ],
+  "specs": [
+    ["Bed size", "130 x 83 cm, 12 cm thick"],
+    ["Legs", "44 / 35 / 44 cm wide, 33 cm tall, 24 cm deep"],
+    ["Fit", "Most car back seats"],
+    ["Pump", "Built-in wireless pump, one-touch inflate and deflate"],
+    ["Light", "Camping light: 130 LM, 310 LM and SOS modes"],
+    ["Material", "Flocked fabric, PVC"],
+    ["Colours", "Black with levelling pad, black, grey, beige, orange"],
+    ["In the box", "Air mattress with pillow, multi-function pump and nozzles, repair kit, storage bag"],
+    ["Care", "Keep dry; wipe clean; store deflated in the bag"]
+  ]
+}

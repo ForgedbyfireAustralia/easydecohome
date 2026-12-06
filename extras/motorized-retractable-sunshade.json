@@ -1,0 +1,158 @@
+{
+  "handle": "motorized-retractable-sunshade",
+  "title": "Motorised Retractable Sunshade",
+  "seoTitle": "Motorised Retractable Windscreen Sunshade | ANTBOX",
+  "seoDescription": "One-touch motorised windscreen sunshade with a titanium-silver reflective panel, OBD power and a right-hand-drive layout. Five widths from 1240 to 1390 mm.",
+  "source": "sunshade-detail.html (supplier detail page; copy and photos imported 2026-11-30)",
+  "price": null,
+  "cardImage": 8,
+  "leadTime": "Ships from our factory, delivered in 3–6 weeks.",
+  "tagline": "One touch and your cabin is shaded. No folding, no wrestling a shade into place.",
+  "homepageFeature": {
+    "eyebrow": "For the car",
+    "pitch": "Get into a cool car. The motorised shade rises across the windscreen at one touch and reflects 99% of the sun.",
+    "facts": [
+      "One-touch lift",
+      "OBD powered",
+      "Right-hand drive"
+    ],
+    "image": "sunshade-09.jpg",
+    "alt": "Motorised sunshade raised across the windscreen of a right-hand-drive car",
+    "position": "50% 100%"
+  },
+  "optionName": "Width",
+  "variants": [
+    {
+      "name": "1240 mm",
+      "image": 11
+    },
+    {
+      "name": "1280 mm",
+      "image": 11
+    },
+    {
+      "name": "1310 mm",
+      "image": 11
+    },
+    {
+      "name": "1346 mm",
+      "image": 11
+    },
+    {
+      "name": "1390 mm",
+      "image": 11
+    }
+  ],
+  "images": [
+    {
+      "file": "sunshade-01.jpg",
+      "alt": "Motorised retractable sunshade raised across the windscreen of a right-hand-drive car"
+    },
+    {
+      "file": "sunshade-02.jpg",
+      "alt": "Dual-material sunshade panel for effective shading"
+    },
+    {
+      "file": "sunshade-03.jpg",
+      "alt": "Heat insulation you can see: the reflective layer against the sun"
+    },
+    {
+      "file": "sunshade-04.jpg",
+      "alt": "Fast lift motor, smooth and durable"
+    },
+    {
+      "file": "sunshade-05.jpg",
+      "alt": "Suction mounts and OBD connector for quick installation"
+    },
+    {
+      "file": "sunshade-06.jpg",
+      "alt": "Close-up details of the sunshade's finish and fittings"
+    },
+    {
+      "file": "sunshade-07.jpg",
+      "alt": "Temperature chart: the titanium-silver layer blocks outside heat"
+    },
+    {
+      "file": "sunshade-08.jpg",
+      "alt": "Full windscreen coverage for privacy and a cooler interior"
+    },
+    {
+      "file": "sunshade-09.jpg",
+      "alt": "Sunshade installed in the cabin, cool the moment you get in"
+    },
+    {
+      "file": "sunshade-10.jpg",
+      "alt": "Installation steps for the motorised sunshade"
+    },
+    {
+      "file": "sunshade-11.jpg",
+      "alt": "Feature overview of the motorised sunshade"
+    },
+    {
+      "file": "sunshade-12.jpg",
+      "alt": "Product information and the five available widths"
+    }
+  ],
+  "highlights": [
+    "One-touch motorised lift and retract",
+    "Titanium-silver panel reflects 99% of light and blocks heat",
+    "OBD constant power, so it works any time",
+    "Laid out for right-hand-drive cars"
+  ],
+  "features": [
+    {
+      "title": "One-touch lift",
+      "text": "Press the switch and the shade rises across the windscreen; press again and it retracts. Nothing to fold or store."
+    },
+    {
+      "title": "Reflects the sun",
+      "text": "The titanium-silver reflective panel reflects 99% of sunlight and blocks heat and UV, so the cabin stays cooler while you're parked."
+    },
+    {
+      "title": "Powered by the OBD port",
+      "text": "It runs on constant power from the car's OBD port, so you can raise or lower it whenever you need, engine on or off."
+    },
+    {
+      "title": "Made for right-hand drive",
+      "text": "The layout suits right-hand-drive cars, like those driven in Australia and New Zealand."
+    },
+    {
+      "title": "Fits your windscreen",
+      "text": "Choose from five widths, 1240 to 1390 mm, all 72 cm tall. Measure your windscreen before you order."
+    },
+    {
+      "title": "Quick to install",
+      "text": "The shade, lift switch and OBD connector come as one fitted set, and suction cups with fixing brackets hold it steady."
+    }
+  ],
+  "specs": [
+    [
+      "Height",
+      "72 cm"
+    ],
+    [
+      "Widths",
+      "1240 / 1280 / 1310 / 1346 / 1390 mm"
+    ],
+    [
+      "Power",
+      "OBD constant power, lift any time"
+    ],
+    [
+      "Reflectivity",
+      "99% light reflectivity, blocks heat and UV"
+    ],
+    [
+      "Drive side",
+      "Right-hand drive"
+    ],
+    [
+      "In the box",
+      "Sunshade panel, lift switch, OBD connector, fixing brackets"
+    ],
+    [
+      "Care",
+      "Wipe clean; keep retracted when not in use"
+    ]
+  ]
+}

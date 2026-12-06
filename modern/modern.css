@@ -1,0 +1,232 @@
+/* ==========================================================================
+   ANTBOX modern + conversion layer
+   Loaded after the theme on every page (injected by _clean.js).
+   Keeps the brand palette (espresso #161514, gold #d2c692, cream #efede6)
+   and only restyles: type, CTAs, cards, buy box, trust signals, cookie bar.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+@import url('hero.css');
+@import url('extras.css');
+@import url('locale.css');
+@import url('ourimages.css');
+
+html:root {
+  --ab-ink: #161514;
+  --ab-gold: #d2c692;
+  --ab-gold-deep: #b8a96a;
+  --ab-cream: #efede6;
+  --ab-card: #ffffff;
+  --ab-sale: #b4462b;
+  --ab-ok: #2f6b45;
+  --ab-radius: 16px;
+  --ab-shadow: 0 1px 2px rgba(22, 21, 20, .06), 0 8px 24px rgba(22, 21, 20, .06);
+  --ab-shadow-hover: 0 2px 4px rgba(22, 21, 20, .08), 0 18px 40px rgba(22, 21, 20, .12);
+
+  --font-stack-headings-primary: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-stack-body-primary: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-stack-body-secondary: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-headings-primary: 700;
+  --base-headings-spacing: -0.025em;
+  --border-radius-buttons: 999px;
+}
+
+body {
+  font-family: var(--font-stack-body-primary);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Text wordmark (replaces the original logo image; _debrand.js) ---------- */
+.ab-wordmark {
+  display: inline-flex; align-items: center; height: 100%;
+  font-family: var(--font-stack-headings-primary); font-weight: 800;
+  font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -0.03em; line-height: 1;
+  color: #fff; white-space: nowrap;
+}
+.logo-img { width: auto !important; }
+
+/* rich-text panels whose branded image was removed (_debrand.js marks the empty
+   column .ab-empty; :has() can't be nested, so the class is needed) */
+.rich-text__image.ab-empty { display: none !important; }
+.rich-text__container:has(> .ab-empty) { grid-template-columns: 100% !important; grid-template-areas: "text" !important; }
+.rich-text:has(.ab-empty) { min-height: 0 !important; height: auto !important; }
+.rich-text:has(.ab-empty) .rich-text__text { max-width: 760px; }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4,
+.h1, .h2, .h3,
+[class*="heading-size--"],
+.product__title,
+.popup-title,
+.section-heading__title,
+.card__text h1, .card__text h2, .card__text h3 {
+  font-family: var(--font-stack-headings-primary) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+.rte p, .rte li { line-height: 1.6; }
+
+/* ---------- Announcement marquee ---------- */
+[class*="announcement"], [class*="marquee"] {
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font-weight: 600 !important;
+  letter-spacing: .01em;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease !important;
+}
+.button--solid:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(22, 21, 20, .18); }
+.button--solid:active { transform: translateY(0); }
+.button:focus-visible { outline: 2px solid var(--ab-gold-deep); outline-offset: 3px; }
+
+/* Primary purchase CTA: big, high contrast, unmistakable */
+.add-to-cart.button,
+button[name="add"].button {
+  min-height: 58px !important;
+  font-size: 16px !important;
+  text-transform: none !important;
+  background: var(--ab-ink) !important;
+  color: #fff !important;
+  border-color: var(--ab-ink) !important;
+  box-shadow: 0 10px 24px rgba(22, 21, 20, .22);
+}
+.add-to-cart.button .button__text { color: #fff !important; }
+.add-to-cart.button:hover { background: #2a2825 !important; }
+.shopify-payment-button__button { border-radius: 999px !important; min-height: 52px; }
+
+/* ---------- Product cards (grids + sliders) ---------- */
+.product-item {
+  background: var(--ab-card);
+  border-radius: var(--ab-radius);
+  overflow: hidden;
+  box-shadow: var(--ab-shadow);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.product-item:hover { transform: translateY(-4px); box-shadow: var(--ab-shadow-hover); }
+.product-item .product-item__image { display: block; overflow: hidden; }
+.product-item .product-item__text {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+.product-item__title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.product-item__price { font-size: 16px !important; font-weight: 700; color: var(--ab-ink); }
+.product-item__price del, .product-item__price s { font-weight: 400; opacity: .55; }
+.product-item__badge {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em;
+  padding: 5px 10px !important;
+  background: var(--ab-sale) !important;
+  color: #fff !important;
+}
+
+/* disabled "Choose a variant" state: an invitation, not a dead grey slab */
+.add-to-cart.button[disabled], .add-to-cart.button.disabled,
+button[name="add"].button[disabled], button[name="add"].button.disabled {
+  background: transparent !important;
+  color: var(--ab-ink) !important;
+  border: 1.5px solid var(--ab-ink) !important;
+  box-shadow: none;
+  opacity: 1 !important;
+}
+.add-to-cart.button[disabled] .button__text, .add-to-cart.button.disabled .button__text,
+button[name="add"].button[disabled] .button__text, button[name="add"].button.disabled .button__text { color: var(--ab-ink) !important; }
+
+/* Category / collection tiles */
+.collection-item, .lazy-image--zoom-animation { border-radius: var(--ab-radius); }
+.collection-item:hover img, .card:hover .lazy-image--zoom-animation img { transform: scale(1.04); }
+
+/* ---------- Homepage hero (injected CTAs + trust chips) ---------- */
+.ab-hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.ab-hero-ctas .button { min-height: 52px; padding-inline: 28px; }
+.ab-hero-ctas .ab-btn-gold {
+  background: var(--ab-gold) !important;
+  border-color: var(--ab-gold) !important;
+  color: var(--ab-ink) !important;
+}
+.ab-hero-ctas .ab-btn-gold span { color: var(--ab-ink) !important; }
+.ab-hero-ctas .ab-btn-ghost {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .55) !important;
+  color: #fff !important;
+}
+.ab-hero-ctas .ab-btn-ghost span { color: #fff !important; }
+.ab-hero-ctas .ab-btn-ghost .button__icon { display: none; }
+
+.ab-chips {
+  display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center;
+  margin-top: 6px; padding: 0; list-style: none;
+  font-size: 14px; font-weight: 500; opacity: .92;
+}
+.ab-chips li { display: inline-flex; align-items: center; gap: 6px; }
+.ab-chips svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- Product page buy box ---------- */
+.product-text .product__title { font-size: clamp(28px, 2.6vw, 40px) !important; margin-bottom: 4px; }
+.main-product-price .product-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+.main-product-price .product-price--original { font-size: 28px; font-weight: 700; color: var(--ab-ink); }
+.ab-save {
+  display: inline-flex; align-items: center;
+  border-radius: 999px; padding: 4px 10px;
+  background: rgba(180, 70, 43, .1); color: var(--ab-sale);
+  font-size: 13px; font-weight: 700; letter-spacing: .01em;
+}
+/* the theme repeats the price in a boxed widget right above the button; the compact one is enough */
+.product-actions > .sidebar-widget[data-update-block="price-extended-main"] { display: none; }
+
+/* variant pills */
+.product-variant input:checked + label,
+.product-variant__item input:checked + label { box-shadow: 0 0 0 2px var(--ab-ink) inset; }
+
+.ab-trust {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  margin: 18px 0 6px; padding: 0; list-style: none;
+}
+.ab-trust li {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px;
+  background: rgba(22, 21, 20, .04);
+  font-size: 13.5px; font-weight: 600; line-height: 1.3; color: var(--ab-ink);
+}
+.ab-trust svg { width: 20px; height: 20px; flex: none; color: var(--ab-ok); }
+.ab-trust a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* collapsible FAQs in the buy box read as cleaner cards */
+.product-text .toggle, .product-text details {
+  border-radius: 12px;
+}
+
+/* sticky add-to-cart bar */
+.sticky-add-to-cart--floating .sticky-add-to-cart__inner { border-radius: 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, .25); }
+.sticky-add-to-cart__button .button {
+  background: var(--ab-gold) !important; border-color: var(--ab-gold) !important; color: var(--ab-ink) !important;
+}
+.sticky-add-to-cart__button .button span { color: var(--ab-ink) !important; }
+
+/* ---------- Cookie notice: compact, never blocks the CTA ---------- */
+.popup--cookies { max-width: 360px !important; }
+.popup--cookies .popup-text { padding: 18px !important; gap: 10px; }
+.popup--cookies .popup-title { font-size: 18px !important; }
+.popup--cookies .button { min-height: 42px !important; font-size: 14px !important; }
+.popup--cookies .button__icon { display: none; }
+.popup--cookies .button--fullwidth + .button--fullwidth { margin-top: 8px; }
+
+@media (max-width: 767px) {
+  .popup--cookies { max-width: none !important; }
+  .ab-trust li { padding: 10px 12px; font-size: 13px; }
+  .main-product-price .product-price--original { font-size: 24px; }
+  .product-item .product-item__text { padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-item, .button { transition: none !important; }
+  .product-item:hover, .button--solid:hover { transform: none; }
+}

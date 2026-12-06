@@ -1,0 +1,200 @@
+/* Modern + conversion layer (behaviour). Injected by _clean.js.
+   Region-aware: copy and prices come from window.AB_LOCALE (built from locale.json by
+   _localise.js). Prices are <span class="ab-price" data-aud data-nzd>; the AU/NZ switch
+   flips them and the shipping wording in place. Only promises the store confirmed:
+   free shipping Australia-wide, flat-rate NZ shipping, 30-day returns, card payments. */
+(function () {
+  'use strict';
+  var script = document.currentScript;
+  var ROOT = script ? new URL('../', script.src).href : '/';
+  var url = function (p) { return ROOT + p; };
+  var LOC = window.AB_LOCALE || { copy: {}, payments: '' };
+  var KEY = 'store-region';
+  var html = document.documentElement;
+  var NZ_ON = LOC.nz !== false; // locale.json newZealand
+
+  var ICON = {
+    truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+    tool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>',
+    ret: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5L4 9l4 4"/></svg>',
+    tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>',
+    card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
+  };
+
+  function el(markup) {
+    var t = document.createElement('template');
+    t.innerHTML = markup.trim();
+    return t.content.firstChild;
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // a phrase that follows the AU/NZ switch
+  function said(key) {
+    var c = LOC.copy[key];
+    if (!c) return '';
+    return '<span class="ab-region" data-au="' + esc(c.au) + '" data-nz="' + esc(c.nz) + '">' + esc(c.au) + '</span>';
+  }
+
+  /* ---------- AU / NZ region ---------- */
+  function getRegion() {
+    if (!NZ_ON) return 'au';
+    if (html.dataset.forceRegion) return html.dataset.forceRegion;
+    try { return localStorage.getItem(KEY) === 'nz' ? 'nz' : 'au'; } catch (e) { return 'au'; }
+  }
+  function applyRegion(r) {
+    html.dataset.region = r;
+    document.querySelectorAll('.ab-price').forEach(function (s) {
+      var v = r === 'nz' ? s.dataset.nzd : s.dataset.aud;
+      if (v && s.textContent !== v) s.textContent = v;
+    });
+    document.querySelectorAll('.ab-region').forEach(function (s) {
+      var v = r === 'nz' ? s.dataset.nz : s.dataset.au;
+      if (v && s.textContent !== v) s.textContent = v;
+    });
+    document.querySelectorAll('.ab-region-switch button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.region === r));
+    });
+    // the cart and checkout (checkout/cart.js) re-price on this
+    document.dispatchEvent(new CustomEvent('store:region', { detail: r }));
+  }
+  function setRegion(r) {
+    try { localStorage.setItem(KEY, r); } catch (e) { /* per-page only */ }
+    if (html.dataset.forceRegion && html.dataset.forceRegion !== r) {
+      window.location.href = r === 'nz' ? url('nz.html') : url('index.html');
+      return;
+    }
+    applyRegion(r);
+  }
+  window.ABRegion = { get: getRegion, set: setRegion };
+
+  function addRegionSwitch() {
+    if (!NZ_ON) { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } return; }
+    var anchor = document.querySelector('.header__top .area--search') || document.querySelector('.header__top .area--cart');
+    if (!anchor || document.querySelector('.ab-region-switch')) return;
+    var sw = el(
+      '<div class="ab-region-switch" role="group" aria-label="Shopping region">' +
+        '<button type="button" data-region="au" aria-pressed="true" title="Australia, prices in AUD">AU</button>' +
+        '<button type="button" data-region="nz" aria-pressed="false" title="New Zealand, prices in NZD">NZ</button>' +
+      '</div>'
+    );
+    anchor.parentNode.insertBefore(sw, anchor);
+    sw.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-region]');
+      if (b) setRegion(b.dataset.region);
+    });
+    // links that pick a region on the way (homepage AU/NZ band, NZ page)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-set-region]');
+      if (a) { try { localStorage.setItem(KEY, a.dataset.setRegion); } catch (err) { /* ignore */ } }
+    });
+  }
+
+  /* ---------- Homepage hero: lead with shopping, not "About Us" ---------- */
+  function upgradeHero() {
+    var about = document.querySelector('main .card__text a.button[href$="about-us.html"]');
+    var card = about && about.closest('.card__text');
+    if (!card || card.dataset.abDone) return;
+    card.dataset.abDone = '1';
+    var wrap = about.parentElement;
+    wrap.classList.add('ab-hero-ctas');
+    about.classList.add('ab-btn-ghost');
+    wrap.insertBefore(el('<a href="' + url('collections/best-sellers.html') + '" class="button button--solid ab-btn-gold"><span>Shop Best Sellers</span></a>'), about);
+    wrap.insertAdjacentElement('afterend', el(
+      '<ul class="ab-chips">' +
+        '<li>' + ICON.truck + said('shipping') + '</li>' +
+        '<li>' + ICON.ret + said('returns') + '</li>' +
+        '<li>' + ICON.tag + said('tax') + '</li>' +
+      '</ul>'
+    ));
+  }
+
+  /* ---------- Product page: savings pill + trust strip at the decision point ---------- */
+  function money(text) {
+    var m = (text || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : NaN;
+  }
+  function currency(text) {
+    var m = (text || '').match(/(NZ\$|A\$|\$)/);
+    return m ? m[1] : '$';
+  }
+  function updateSavings(scope) {
+    var price = scope.querySelector('.product-price');
+    if (!price) return;
+    var nowEl = price.querySelector('.product-price--original');
+    var now = money(nowEl && nowEl.textContent);
+    var was = money((price.querySelector('.product-price--compare') || {}).textContent);
+    var pill = price.querySelector('.ab-save');
+    var pct = was > now && now > 0 ? Math.round((1 - now / was) * 100) : 0;
+    if (pct < 1) { if (pill) pill.remove(); return; }
+    var text = 'Save ' + currency(nowEl.textContent) + Math.round(was - now).toLocaleString('en-AU') + ' (' + pct + '%)';
+    if (!pill) { pill = el('<span class="ab-save"></span>'); price.appendChild(pill); }
+    if (pill.textContent !== text) pill.textContent = text;
+  }
+
+  function upgradeProduct() {
+    var compact = document.querySelector('.main-product-price');
+    if (compact) {
+      updateSavings(compact);
+      // the theme re-renders this block on variant change, and the region switch flips its prices
+      new MutationObserver(function () { updateSavings(compact); }).observe(compact, { childList: true, subtree: true, characterData: true });
+    }
+    var form = document.querySelector('.product-text product-form, .product-text .product-form');
+    if (form && !document.querySelector('.ab-trust')) {
+      form.insertAdjacentElement('afterend', el(
+        '<ul class="ab-trust" aria-label="Delivery, returns and payment">' +
+          '<li>' + ICON.truck + '<span>' + said('shipping') + '</span></li>' +
+          '<li>' + ICON.ret + '<span><a href="' + url('pages/shipping-amp-delivery-policy.html') + '">' + said('returns') + '</a></span></li>' +
+          '<li>' + ICON.tag + '<span>' + said('tax') + '</span></li>' +
+          '<li>' + ICON.card + '<span>Visa, Mastercard &amp; Amex</span></li>' +
+        '</ul>'
+      ));
+    }
+  }
+
+  /* ---------- Footer: accepted payment methods ---------- */
+  function addPayments() {
+    var footer = document.querySelector('[id$="__footer"]');
+    if (!footer || footer.querySelector('.ab-payments') || !LOC.payments) return;
+    footer.appendChild(el(
+      '<div class="ab-payments container--large" aria-label="Accepted payment methods">' +
+        '<span class="ab-payments__label">' + esc(LOC.payments) + '</span>' +
+        '<span class="ab-pay">Visa</span><span class="ab-pay">Mastercard</span><span class="ab-pay">Amex</span>' +
+      '</div>'
+    ));
+  }
+
+  /* Image check legend: green = our photo, red = old store photo (see ourimages.json) */
+  function addImageCheck() {
+    const imgs = document.querySelectorAll('img[data-ab-img]');
+    if (!imgs.length) return;
+    const ours = document.querySelectorAll('img[data-ab-img="ours"]').length, old = imgs.length - ours;
+    let off = false;
+    try { off = localStorage.getItem('ab-img-check') === 'off'; } catch (e) {}
+    document.documentElement.classList.toggle('ab-img-check-off', off);
+    const bar = document.createElement('div');
+    bar.className = 'ab-img-legend';
+    bar.setAttribute('role', 'status');
+    const paint = () => {
+      bar.innerHTML = `<b>Image check</b><span><i class="dot ours"></i>Ours ${ours}</span><span><i class="dot old"></i>Old ${old}</span><button type="button">${off ? 'Show' : 'Hide'}</button>`;
+      bar.querySelector('button').onclick = () => {
+        off = !off;
+        try { localStorage.setItem('ab-img-check', off ? 'off' : 'on'); } catch (e) {}
+        document.documentElement.classList.toggle('ab-img-check-off', off);
+        paint();
+      };
+    };
+    paint();
+    document.body.appendChild(bar);
+  }
+
+  function run() {
+    addRegionSwitch();
+    upgradeHero();
+    if (document.querySelector('.product-text product-form, .product-text .product-form')) upgradeProduct();
+    addPayments();
+    applyRegion(getRegion());
+    addImageCheck();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();

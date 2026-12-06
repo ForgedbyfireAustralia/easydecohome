@@ -1,0 +1,49 @@
+{
+  "handle": "trifold-led-makeup-mirror",
+  "title": "Trifold LED Makeup Mirror",
+  "seoTitle": "Trifold LED Makeup Mirror with 3 Light Modes | ANTBOX",
+  "seoDescription": "Trifold LED makeup mirror with warm, natural and cool light, 1x/5x/7x magnification, touch dimming and a rechargeable battery. Free US shipping and 30-day free returns.",
+  "source": "https://sorandi.com/products/vanity-mirror-pro (product data and photos, imported 2026-11-16)",
+  "price": 119.0,
+  "compareAt": 199.0,
+  "tagline": "Studio-quality light for flawless makeup, at home or on the go.",
+  "homepageSpotlight": true,
+  "optionName": "Color",
+  "variants": [
+    { "name": "White", "swatch": "#f4f1ec", "image": 0 },
+    { "name": "Black", "swatch": "#1b1a19", "image": 4 },
+    { "name": "Pink", "swatch": "#e9b7bf", "image": 5 }
+  ],
+  "images": [
+    { "file": "mirror-1.png", "alt": "White trifold LED makeup mirror with quilted back, 5x and 7x side panels and a built-in tray base" },
+    { "file": "mirror-3.png", "alt": "Magnification guide: 7x for close-up detail, 5x for detailed makeup application, 1x for a full-face view" },
+    { "file": "mirror-4.png", "alt": "Adjustable, dimmable and rechargeable trifold mirror shown with its touch controls lit" },
+    { "file": "mirror-5.png", "alt": "Folded trifold mirror standing on a vanity next to makeup brushes, showing its height and width" },
+    { "file": "mirror-8.png", "alt": "Black trifold LED makeup mirror with quilted black back panel" },
+    { "file": "mirror-9.png", "alt": "Pink trifold LED makeup mirror with quilted pink back panel" }
+  ],
+  "highlights": [
+    "3 light modes: warm, natural and cool",
+    "1x main mirror plus 5x and 7x magnifying side panels",
+    "Touch-control dimming",
+    "Rechargeable, so you can use it cord-free"
+  ],
+  "features": [
+    { "title": "Three light modes", "text": "Switch between warm, natural and cool light to check your makeup the way it will look at dinner, in daylight or under office lighting." },
+    { "title": "1x, 5x and 7x views", "text": "The large 1x centre mirror shows your full face, while the 5x and 7x side panels bring brows, lashes and liner into sharp focus." },
+    { "title": "Touch dimming", "text": "Tap the on-glass controls to change the light mode and brightness. No fiddly switches." },
+    { "title": "Rechargeable and portable", "text": "A built-in rechargeable battery means no cord trailing across the vanity, and the panels fold flat for travel." },
+    { "title": "Adjustable angle", "text": "Tilt the mirror to a comfortable angle whether you are sitting or standing." },
+    { "title": "Quilted finish and tray base", "text": "The quilted leather-look back looks good folded on a dresser, and the base doubles as a tray for rings or small essentials." }
+  ],
+  "specs": [
+    ["Mirror", "Trifold: 1x centre, 5x and 7x side panels"],
+    ["Lighting", "LED, 3 color modes (warm, natural, cool), dimmable"],
+    ["Controls", "Touch"],
+    ["Power", "Rechargeable"],
+    ["Mount", "Tabletop stand with tray base"],
+    ["Material", "Plastic frame, leather-look quilted back"],
+    ["Colors", "White, Black, Pink"],
+    ["In the box", "1 x trifold LED makeup mirror"]
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "handle": "wine-chiller-stick",
+  "title": "Stainless Steel Wine Chiller Stick",
+  "seoTitle": "Stainless Steel Wine Chiller Stick with Pourer | ANTBOX",
+  "seoDescription": "Stainless steel wine chiller stick with an acrylic pourer. Freeze it, drop it in the bottle and chill red, white or sparkling wine without ice or dilution. Gift boxed.",
+  "source": "Wine_Chiller_Stick_Product_Photos_EN.pdf (supplier photos and specs, imported 2026-11-30)",
+  "price": null,
+  "tagline": "Chill the bottle, not the flavour. No ice, no watered-down wine.",
+  "homepageFeature": {
+    "eyebrow": "For the table",
+    "pitch": "Freeze it, drop it in the bottle and pour. Your wine stays cold without a single ice cube watering it down.",
+    "facts": [
+      "No dilution",
+      "Pourer included",
+      "Gift boxed"
+    ],
+    "image": "wine-02.jpg",
+    "alt": "Stainless steel wine chiller stick and pourer in an open gift box",
+    "position": "50% 50%"
+  },
+  "optionName": "Finish",
+  "variants": [
+    {
+      "name": "Stainless steel",
+      "swatch": "#c9cbcd",
+      "image": 0
+    },
+    {
+      "name": "Gold",
+      "swatch": "#d8b25c",
+      "image": 4
+    },
+    {
+      "name": "Rainbow",
+      "swatch": "linear-gradient(135deg, #e0a24a, #c2477e, #6b4fd1)",
+      "image": 4
+    },
+    {
+      "name": "Black",
+      "swatch": "#1b1a19",
+      "image": 4
+    },
+    {
+      "name": "Rose gold",
+      "swatch": "#d4a184",
+      "image": 4
+    }
+  ],
+  "images": [
+    {
+      "file": "wine-02.jpg",
+      "alt": "Stainless steel wine chiller stick and acrylic pourer in an open gift box"
+    },
+    {
+      "file": "wine-03.jpg",
+      "alt": "Wine chiller stick and pourer in a black gift box"
+    },
+    {
+      "file": "wine-06.jpg",
+      "alt": "Comparison: the chiller stick won't melt, is reusable, doesn't dilute and chills fast, unlike ice cubes"
+    },
+    {
+      "file": "wine-04.jpg",
+      "alt": "How to use it: freeze for at least 4 hours, drop it into the bottle, then wash and refreeze"
+    },
+    {
+      "file": "wine-01.jpg",
+      "alt": "The chiller stick in gold, rainbow, black and rose gold, each 315 mm long and 16 mm wide"
+    },
+    {
+      "file": "wine-07.jpg",
+      "alt": "3-minute chilling after four hours in the freezer"
+    }
+  ],
+  "highlights": [
+    "Ready to chill after 4 hours in the freezer",
+    "No ice, so your wine is never watered down",
+    "Acrylic pourer: pour while it chills",
+    "Arrives gift boxed"
+  ],
+  "features": [
+    {
+      "title": "Chills in the bottle",
+      "text": "Freeze the stick for at least four hours, then drop it into an open bottle. It starts cooling the wine around it in about three minutes."
+    },
+    {
+      "title": "No dilution",
+      "text": "Unlike ice cubes it doesn't melt, so red, white, ice wine and champagne keep their full flavour."
+    },
+    {
+      "title": "Pour while it chills",
+      "text": "The acrylic pourer screws on top, so you can leave the stick in and pour without drips."
+    },
+    {
+      "title": "Stainless steel",
+      "text": "A polished stainless steel tube with food-grade freezing liquid sealed inside."
+    },
+    {
+      "title": "Reusable",
+      "text": "Rinse it after use and pop it back in the freezer, ready for the next bottle."
+    },
+    {
+      "title": "Ready to give",
+      "text": "Each chiller and pourer comes in a fitted gift box, ready for birthdays and dinner parties."
+    }
+  ],
+  "specs": [
+    [
+      "Length",
+      "315 mm (stick and pourer)"
+    ],
+    [
+      "Diameter",
+      "16 mm"
+    ],
+    [
+      "Weight",
+      "116 g per set"
+    ],
+    [
+      "Material",
+      "Stainless steel tube, food-grade freezing liquid, acrylic pourer"
+    ],
+    [
+      "Finishes",
+      "Stainless steel, gold, rainbow, black, rose gold"
+    ],
+    [
+      "Freezing time",
+      "At least 4 hours before first use"
+    ],
+    [
+      "In the box",
+      "1 x chiller stick, 1 x acrylic pourer, gift box"
+    ]
+  ]
+}

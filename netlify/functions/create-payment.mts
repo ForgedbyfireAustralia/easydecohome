@@ -1,11 +1,11 @@
-// POST /.netlify/functions/create-payment
+// POST /.netlify/functions/create-payment   (ported from Easy Deco Home)
 // Works out the order total on the server from data/products.json and data/shipping.json
-// (via the same pricing code the store page uses), saves a pending order, and creates an
-// Airwallex PaymentIntent for exactly that amount in the customer's currency.
+// (via the same pricing code the cart uses), saves a pending order, and creates an Airwallex
+// PaymentIntent for exactly that amount in the customer's currency.
 // The browser's own total is only used to warn the customer if prices changed; it is never charged.
 import products from "../../data/products.json" with { type: "json" };
 import shipping from "../../data/shipping.json" with { type: "json" };
-import pricing from "../../site/js/pricing.js";
+import pricing from "../../checkout/pricing.js";
 import { AirwallexError, createPaymentIntent, keysConfigured } from "../lib/airwallex.mts";
 import { airwallexEnv, allowExamples } from "../lib/env.mts";
 import { newOrderId, orders, type Order } from "../lib/orders.mts";
@@ -59,8 +59,8 @@ export default async (req: Request) => {
   const order: Order = {
     id: newOrderId(), env: airwallexEnv(), status: "pending", createdAt: new Date().toISOString(),
     country: q.country, currency: q.currency, lines: q.lines, subtotal: q.subtotal, freight: q.freight, total: q.total,
-    example: q.example, leadTimeWeeks: String(q.leadTimeWeeks ?? ""), customer: who.customer, address: who.address,
-    referral: clean(body.ref, 40), emails: { customer: null, factory: null },
+    example: q.example, leadTime: String(q.leadTime ?? ""), consumerLaw: String(country.consumer_law || "your local consumer law"),
+    customer: who.customer, address: who.address, emails: { customer: null, factory: null },
   };
   for (let i = 0; i < 3 && !(await orders.create(order)); i++) order.id = newOrderId();
 
@@ -70,7 +70,7 @@ export default async (req: Request) => {
       amount: q.total,
       currency: q.currency,
       merchantOrderId: order.id,
-      returnUrl: `${origin}/?order=${encodeURIComponent(order.id)}#paid`,
+      returnUrl: `${origin}/checkout.html?order=${encodeURIComponent(order.id)}#paid`,
       metadata: { order_id: order.id, country: q.country },
     });
     order.intentId = intent.id;

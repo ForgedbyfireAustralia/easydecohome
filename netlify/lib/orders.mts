@@ -1,15 +1,14 @@
-// Order records and processed webhook ids, kept in Netlify Blobs.
+// Order records and processed webhook ids, kept in Netlify Blobs (ported from Easy Deco Home).
 // Stores are named per Airwallex environment so sandbox orders from deploy previews never mix
 // with real orders (site-wide Blobs stores are shared by every deploy context).
 import { getStore } from "@netlify/blobs";
-import { airwallexEnv } from "./env.mts";
+import { ORDER_PREFIX, airwallexEnv } from "./env.mts";
 
 export interface OrderLine {
   id: string;
-  kind: "vanity" | "tap";
   name: string;
-  code: string;
-  finish: string | null;
+  option: string;
+  handle: string;
   qty: number;
   unit: number;
   amount: number;
@@ -31,10 +30,10 @@ export interface Order {
   freight: number;
   total: number;
   example: boolean;
-  leadTimeWeeks: string;
+  leadTime: string;
+  consumerLaw: string;
   customer: { name: string; email: string; phone: string };
   address: { line1: string; line2: string; city: string; region: string; postcode: string; country: string };
-  referral: string;
   emails: { customer: "sent" | "skipped" | null; factory: "sent" | "skipped" | null };
 }
 
@@ -77,5 +76,5 @@ export function newOrderId(now = new Date()): string {
   const bytes = crypto.getRandomValues(new Uint8Array(5));
   let s = "";
   for (const b of bytes) s += ALPHABET[b % ALPHABET.length];
-  return `EDH-${d}-${s}`;
+  return `${ORDER_PREFIX}-${d}-${s}`;
 }

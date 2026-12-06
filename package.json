@@ -1,10 +1,10 @@
 {
-  "name": "easy-deco-home",
+  "name": "storage-store",
   "private": true,
-  "description": "Easy Deco Home store: static site in site/, Netlify Functions in netlify/functions/, payments through Airwallex.",
+  "description": "Storage store (antbox-clone): static pages, store cart + checkout in checkout/, Netlify Functions in netlify/functions/, payments through Airwallex (ported from Easy Deco Home).",
   "scripts": {
-    "sync": "node scripts/sync-data.mjs",
-    "test": "node scripts/sync-data.mjs --check && node --test \"tests/*.test.*\""
+    "build": "node _clean.js",
+    "test": "node --test \"tests/*.test.*\""
   },
   "engines": { "node": ">=22.18" },
   "dependencies": {

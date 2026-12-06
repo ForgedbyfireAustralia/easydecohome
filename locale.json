@@ -1,0 +1,305 @@
+{
+  "_rates": "1 USD in AUD/NZD. Source: Forbes Advisor 1.4796 AUD (16 Nov 2026), Wise ~1.79 NZD (sources ranged 1.77-1.81). Update these and re-run node _clean.js to reprice everything.",
+  "rates": {
+    "AUD": 1.48,
+    "NZD": 1.79
+  },
+  "rounding": "Prices under 20 round to the nearest dollar; above that, up to the next dollar ending in 9 (e.g. 383.4 -> 389).",
+  "newZealand": false,
+  "_newZealand": "false = Australia only (the owner's Shipping & Delivery policy, 2026-12-06): no AU/NZ switch, no nz.html, no homepage AU/NZ band, NZ left out of checkout. true brings all of it back (also re-add NZ to data/shipping.json).",
+  "nzShippingFlatNZD": null,
+  "_nzShipping": "Set a number (e.g. 29) to show 'Flat-rate NZ$29 shipping to New Zealand'; null shows 'Flat-rate shipping to New Zealand' without an amount.",
+  "copy": {
+    "shipping": {
+      "au": "Delivery in 4–8 weeks",
+      "nz": "Flat-rate shipping to New Zealand"
+    },
+    "shippingShort": {
+      "au": "4–8 week delivery",
+      "nz": "Flat-rate NZ shipping"
+    },
+    "returns": {
+      "au": "Cancel any time before dispatch",
+      "nz": "Cancel any time before dispatch"
+    },
+    "tax": {
+      "au": "Prices in AUD",
+      "nz": "Prices in NZD"
+    },
+    "taxLine": {
+      "au": "Prices shown in Australian dollars.",
+      "nz": "Prices shown in NZD."
+    },
+    "payments": "Visa, Mastercard and American Express accepted"
+  },
+  "_phrases": "Ordered find/replace on visible text (regex, case-sensitive unless flagged i). US delivery promises become the AU/NZ ones the store confirmed; unconfirmed claims (warehouses, delivery days, same-day dispatch, free returns) are dropped.",
+  "phrases": [
+    [
+      "Free shipping on all US orders",
+      "{{shipping}}"
+    ],
+    [
+      "Free shipping within the United States\\.?",
+      "{{shipping}}"
+    ],
+    [
+      "Free shipping within the US",
+      "{{shipping}}"
+    ],
+    [
+      "Free US Shipping",
+      "{{shipping}}"
+    ],
+    [
+      "Free U\\.S\\. Shipping",
+      "Australia-wide Delivery"
+    ],
+    [
+      "30-[Dd]ay [Ff]ree [Rr]eturns",
+      "30-day returns"
+    ],
+    [
+      "30-Day Risk-Free Returns",
+      "30-day returns"
+    ],
+    [
+      "Free, fully trackable 3[–-]5 business day delivery on all US orders\\.?",
+      "{{shipping}}, on every order."
+    ],
+    [
+      "A free fully trackable 2 ?[-–] ?3 day delivery service on all orders\\. Guaranteed!",
+      "{{shipping}}, on every order."
+    ],
+    [
+      "Free &amp; Fast Delivery",
+      "{{shippingShort}}"
+    ],
+    [
+      "[Ff]ree [Ss]hipping [Oo]n [Aa]ll [Oo]rders|FREE SHIPPING ON ALL ORDERS",
+      "{{shipping}}"
+    ],
+    [
+      "You have 30 days from the shipping date to return your purchase FREE OF CHARGE\\.?",
+      "Changed your mind? You have 30 days to return your purchase."
+    ],
+    [
+      "Same Day Dispatch",
+      "Secure Checkout"
+    ],
+    [
+      "All orders placed before 4pm Monday to Friday are dispatched the same day\\.?",
+      "Pay securely by Visa, Mastercard or American Express."
+    ],
+    [
+      "Taxes included\\.",
+      "{{taxLine}}"
+    ],
+    [
+      "official U\\.S\\. online store",
+      "Australian online store"
+    ],
+    [
+      "official U\\.S\\. store",
+      "Australian online store"
+    ],
+    [
+      "Official U\\.S\\. Store",
+      "Australian Online Store"
+    ],
+    [
+      " and US-based customer support",
+      " and local customer support"
+    ],
+    [
+      "US-based shipping",
+      "Australia-wide shipping"
+    ],
+    [
+      "US Warehouse Shipping",
+      "Australia-wide Delivery"
+    ],
+    [
+      "[^.!?]*\\b(?:warehouse network|U\\.S\\. warehouses?|US warehouses?)\\b[^.!?]*[.!?]\\s*",
+      ""
+    ],
+    [
+      "We currently ship (?:exclusively )?to the United States\\s*\\.",
+      "We currently ship within Australia only."
+    ],
+    [
+      "Does Easy Deco Home ship within the United States\\?",
+      "Do you deliver across Australia?"
+    ],
+    [
+      "Shipping within the United States\\.",
+      "Made to order, with delivery Australia-wide in an estimated 4–8 weeks."
+    ],
+    [
+      "Easy Deco Home in the United States",
+      "Easy Deco Home in Australia"
+    ],
+    [
+      "(?:customers )?across the United States",
+      "customers across Australia"
+    ],
+    [
+      "in the United States",
+      "in Australia"
+    ],
+    [
+      "within the United States",
+      "within Australia"
+    ],
+    [
+      "the United States",
+      "Australia"
+    ],
+    [
+      "United States",
+      "Australia"
+    ],
+    [
+      "US orders",
+      "Australian orders"
+    ],
+    [
+      "Products are shipped to U\\.S\\.",
+      "Products are shipped Australia-wide."
+    ],
+    [
+      "U\\.S\\. ",
+      "Australian "
+    ],
+    [
+      "\\bto U\\.S\\.",
+      "to Australia."
+    ],
+    [
+      "Australian shipping and 30-day returns",
+      "made-to-order delivery across Australia"
+    ],
+    [
+      "Changed your mind\\? You have 30 days to return your purchase\\.",
+      "Changed your mind? Cancel any time before dispatch for a full refund."
+    ],
+    [
+      "You have 30 days from the shipping date to return ?your ?purchase(?: FREE OF CHARGE)?\\.(?: Please contact our customer service team to request a return\\.)?",
+      "Cancel any time before dispatch for a full refund. Faulty, damaged or wrong items are fixed at our cost."
+    ],
+    [
+      "We offer a 30-day money-back guarantee and local customer support to ensure a risk-free purchase experience\\.",
+      "You can cancel any time before dispatch for a full refund, and faulty or wrong items are fixed at our cost."
+    ],
+    [
+      "Items must be returned within 30 days after receiving your order\\. Items must be returned in the same condition in which they were received, be unworn/unused, have any tags still attached, and include all the original packaging\\.",
+      "You can cancel any time before dispatch for a full refund. We don’t accept change-of-mind returns after dispatch, but faulty, damaged or wrong items are fixed at our cost: email us your order number and photos."
+    ],
+    [
+      "Free shipping Australia-wide; flat-rate shipping to New Zealand\\.",
+      "Made to order, with delivery Australia-wide in an estimated 4–8 weeks."
+    ],
+    [
+      "We offer free shipping on Australian orders and a 30-day free return policy\\.",
+      "Products are made to order and delivered Australia-wide in an estimated 4–8 weeks, and you can cancel any time before dispatch for a full refund."
+    ],
+    [
+      "✔ 30-day hassle-free return policy\\.",
+      "✔ Cancel any time before dispatch for a full refund."
+    ],
+    [
+      "Free US shipping and 30-day returns\\.?",
+      "Made to order, with a full refund if you cancel before dispatch."
+    ],
+    [
+      "Free US shipping and Cancel any time before dispatch\\.?",
+      "Made to order, with a full refund if you cancel before dispatch."
+    ],
+    [
+      "Free Australia-wide Shipping",
+      "Australia-wide Delivery"
+    ],
+    [
+      "If any component is damaged during transit, simply send photos to our (?:Australian|U\\.S\\.) support team at \\S+ within 30 days, and we will send a free replacement part or unit immediately\\.",
+      "If any component is damaged during transit, photograph it and email our support team with your order number, as set out in our Shipping & Delivery policy, and we’ll arrange a replacement or refund."
+    ],
+    [
+      "We currently ship to Australia and New Zealand\\.",
+      "We currently ship within Australia only."
+    ],
+    [
+      "Do you deliver across Australia and New Zealand\\?",
+      "Do you deliver across Australia?"
+    ],
+    [
+      "Products are shipped Australia-wide and to New Zealand\\.",
+      "Products are shipped Australia-wide."
+    ],
+    [
+      "30-[Dd]ay [Rr]eturns",
+      "{{returns}}"
+    ]
+  ],
+  "spelling": [
+    [
+      "([Oo]rgani)z(e|es|ed|ing|er|ers|ation|ations|ational)\\b",
+      "$1s$2"
+    ],
+    [
+      "\\b([Cc]ustomi|[Mm]aximi|[Mm]inimi|[Oo]ptimi|[Ss]peciali|[Rr]ecogni|[Pp]rioriti|[Pp]ersonali|[Uu]tili|[Ss]tandardi|[Ss]anitiz|[Mm]oderni)z(e|es|ed|ing|ation|ations)\\b",
+      "$1s$2"
+    ],
+    [
+      "\\b([Cc]ol)or(s|ed|ful|ing|way|ways)?\\b",
+      "$1our$2"
+    ],
+    [
+      "\\b([Ff]avo)r(ite|ites)\\b",
+      "$1ur$2"
+    ],
+    [
+      "\\b([Cc]ent)ered\\b",
+      "$1red"
+    ],
+    [
+      "\\b([Cc]ent)er(s)?\\b",
+      "$1re$2"
+    ],
+    [
+      "\\b([Bb]ehavi)or(s|al)?\\b",
+      "$1our$2"
+    ],
+    [
+      "\\b([Gg])ray\\b",
+      "$1rey"
+    ],
+    [
+      "\\b([Aa]lumin)um\\b",
+      "$1ium"
+    ],
+    [
+      "\\b([Jj]ewel)ry\\b",
+      "$1lery"
+    ],
+    [
+      "\\b([Cc])ozy\\b",
+      "$1osy"
+    ],
+    [
+      "\\b([Ff]ulfil)l(ment)\\b",
+      "$1$2"
+    ],
+    [
+      "\\b([Ll]it|[Mm]et)er(s)?\\b",
+      "$1re$2"
+    ]
+  ],
+  "_copy": "Matches the store policies (policies.json, 2026-12-06): made to order, 4–8 week delivery, full refund if cancelled before dispatch, no change-of-mind returns after dispatch, GST status not yet confirmed. NZ shipping is still listed although the Shipping policy says Australia only: owner to decide.",
+  "_legacyCopy": "Old AU wording of each copy key, so region spans written before data-k existed are re-rendered with the current copy.",
+  "legacyCopy": {
+    "Free shipping Australia-wide": "shipping",
+    "Free AU shipping": "shippingShort",
+    "30-day returns": "returns",
+    "Prices in AUD, incl. GST": "tax",
+    "Prices include GST.": "taxLine"
+  }
+}

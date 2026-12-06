@@ -1,0 +1,22 @@
+/* Image check: green = our own photo, red = still the old store's photo (ourimages.json).
+   Shown while ourimages.json "audit" is true; the legend's Hide button turns it off per browser. */
+html:not(.ab-img-check-off) img[data-ab-img="ours"] { outline: 4px solid #16a34a !important; outline-offset: -4px; }
+html:not(.ab-img-check-off) img[data-ab-img="old"] { outline: 4px solid #dc2626 !important; outline-offset: -4px; }
+
+.ab-img-legend {
+  position: fixed; left: 16px; bottom: 16px; z-index: 2147483000;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  max-width: calc(100vw - 32px); box-sizing: border-box;
+  padding: 10px 14px; border-radius: 999px;
+  background: #1f1b17; color: #fff; font: 600 13px/1.2 Inter, system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
+.ab-img-legend b { font-weight: 700; }
+.ab-img-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.ab-img-legend .dot.ours { background: #16a34a; }
+.ab-img-legend .dot.old { background: #dc2626; }
+.ab-img-legend button {
+  font: inherit; color: #1f1b17; background: #fff; border: 0; border-radius: 999px;
+  padding: 5px 12px; cursor: pointer;
+}
+html.ab-img-check-off .ab-img-legend { opacity: .85; }

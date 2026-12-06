@@ -1,0 +1,234 @@
+{
+  "_help": "Homepage sections built by _homepage.js (banners, Shop by category, Shop the range) and the generated collection pages built by _addproduct.js (collections). Paths are from the site root. Run: node _clean.js",
+  "banners": {
+    "_help": "Bento banners under the hero, one per range. The first is the large one. cta links to a department in Shop the range.",
+    "items": [
+      {
+        "key": "storage",
+        "eyebrow": "Storage",
+        "title": "Room for everything",
+        "text": "Shoe boxes, wardrobes and vacuum boxes that set up in minutes, no tools.",
+        "cta": "Shop storage",
+        "href": "#range-shoe-boxes",
+        "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_modular_wardrobe_15cubes_9doors_with_rod_brown_banner.jpg_0321113803528__3b38e072.jpg",
+        "alt": "A cream modular wardrobe with glass doors in a sunlit bedroom",
+        "position": "30% 50%"
+      },
+      {
+        "key": "beauty",
+        "eyebrow": "Beauty",
+        "title": "Studio light at your vanity",
+        "text": "Three light modes and magnifying side panels.",
+        "cta": "Shop beauty",
+        "href": "#range-beauty",
+        "image": "assets/extras/trifold-led-makeup-mirror/mirror-7.png",
+        "alt": "Trifold LED makeup mirror lit up on a marble vanity with flowers and brushes",
+        "position": "50% 45%"
+      },
+      {
+        "key": "car",
+        "eyebrow": "Car & travel",
+        "title": "Ready for the road",
+        "text": "Shade the cabin, sleep in the back.",
+        "cta": "Shop car & travel",
+        "href": "#range-car",
+        "image": "assets/extras/motorized-retractable-sunshade/sunshade-09.jpg",
+        "alt": "Motorised sunshade across the windscreen of a right-hand-drive car",
+        "position": "50% 100%"
+      },
+      {
+        "key": "home",
+        "eyebrow": "Home & outdoor",
+        "title": "Chilled, never watered down",
+        "text": "A wine chiller that goes in the bottle.",
+        "cta": "Shop home & outdoor",
+        "href": "#range-home",
+        "image": "assets/extras/wine-chiller-stick/wine-02.jpg",
+        "alt": "Wine chiller stick and pourer in an open gift box",
+        "position": "50% 50%",
+        "light": true
+      }
+    ]
+  },
+  "categories": {
+    "eyebrow": "Everything we stock",
+    "title": "Shop by category",
+    "lead": "From shoe storage to the backyard: pick a range to see what's in it.",
+    "categories": [
+      {
+        "name": "Shoe Boxes",
+        "href": "collections/foldable-shoe-box.html",
+        "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_foldable_shoe_box_series__0f2623d3.jpg"
+      },
+      {
+        "name": "Wardrobes",
+        "href": "collections/modular-wardrobes.html",
+        "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_modular_wardrobe_series__0f2623d3.jpg"
+      },
+      {
+        "name": "Vacuum Storage",
+        "href": "collections/antbox-folding-compression-storage-box.html",
+        "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox-vacuum-compression-storage-boxes-clothes-bedding__0f2623d3.jpg"
+      },
+      {
+        "name": "Sneaker Display Cases",
+        "href": "collections/led-smart-shoe-display-boxes.html",
+        "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_led_smart_shoe_box_series-01__0f2623d3.jpg"
+      },
+      {
+        "name": "Makeup Mirrors",
+        "href": "products/trifold-led-makeup-mirror.html",
+        "image": "assets/extras/trifold-led-makeup-mirror/mirror-1.png",
+        "position": "62% 50%",
+        "isNew": true
+      },
+      {
+        "name": "Car & Travel",
+        "href": "collections/car-travel.html",
+        "image": "assets/extras/motorized-retractable-sunshade/sunshade-09.jpg",
+        "position": "50% 100%",
+        "isNew": true
+      },
+      {
+        "name": "Home & Outdoor",
+        "href": "collections/home-outdoor.html",
+        "image": "assets/extras/above-ground-family-pool/pool-01.jpg",
+        "isNew": true,
+        "position": "50% 50%"
+      }
+    ]
+  },
+  "range": {
+    "_help": "Every product, grouped by department, in the order shown. Optional per product: name (overrides the title), image and position (override the card photo and its crop). A department with \"promo\": true is a wide banner card (span = columns), not counted as products.",
+    "eyebrow": "The full range",
+    "title": "Shop the range",
+    "lead": "Everything we sell, sorted by what it is for.",
+    "departments": [
+      {
+        "key": "shoe-boxes",
+        "name": "Shoe boxes",
+        "href": "collections/foldable-shoe-box.html",
+        "products": [
+          {
+            "handle": "foldable-clear-shoe-box-4-10-tiers",
+            "name": "Clear Foldable Shoe Box, 4-10 Tiers"
+          },
+          {
+            "handle": "foldable-brown-shoe-box-6-10-tiers",
+            "name": "Brown Foldable Shoe Box, 6-10 Tiers"
+          },
+          {
+            "handle": "double-row-shoe-box-4-10-layers",
+            "name": "Double Row Shoe Box, 4-10 Layers"
+          },
+          {
+            "handle": "foldable-shoe-organizer-6-10-tiers",
+            "name": "Stackable Shoe Organiser with Doors"
+          }
+        ]
+      },
+      {
+        "key": "clothes",
+        "name": "Wardrobes & clothes",
+        "products": [
+          {
+            "handle": "foldable-wardrobe-with-hangers",
+            "name": "Foldable Wardrobe with Hanging Rods"
+          },
+          {
+            "handle": "folding-vacuum-compression-storage-box-clothes-bedding-organizer",
+            "name": "Vacuum Compression Storage Box"
+          }
+        ]
+      },
+      {
+        "key": "display",
+        "name": "Display cases",
+        "products": [
+          {
+            "handle": "led-sneaker-display-case-1-pack",
+            "name": "LED Sneaker Display Case, 1-Pack"
+          },
+          {
+            "handle": "led-sneaker-display-case-4-pack",
+            "name": "LED Sneaker Display Case, 4-Pack"
+          }
+        ]
+      },
+      {
+        "key": "car",
+        "name": "Car & travel",
+        "href": "collections/car-travel.html",
+        "products": [
+          {
+            "handle": "motorized-retractable-sunshade",
+            "image": "assets/extras/motorized-retractable-sunshade/sunshade-09.jpg",
+            "position": "50% 100%"
+          },
+          {
+            "handle": "car-air-mattress"
+          }
+        ]
+      },
+      {
+        "key": "home",
+        "name": "Home & outdoor",
+        "href": "collections/home-outdoor.html",
+        "products": [
+          {
+            "handle": "wine-chiller-stick"
+          },
+          {
+            "handle": "above-ground-family-pool"
+          }
+        ]
+      },
+      {
+        "key": "beauty",
+        "name": "Beauty",
+        "products": [
+          {
+            "handle": "trifold-led-makeup-mirror"
+          }
+        ]
+      },
+      {
+        "promo": true,
+        "key": "pool-feature",
+        "span": 3,
+        "eyebrow": "Summer at home",
+        "title": "The backyard pool that sets up without tools",
+        "text": "2 m and 3 m sets, filter pump included. See how it works, from box to backyard.",
+        "cta": "Explore the pool",
+        "href": "pages/family-pool.html",
+        "image": "assets/extras/above-ground-family-pool/pool-01.jpg",
+        "alt": "Family pool filled with water on a sunny backyard lawn",
+        "position": "50% 62%"
+      }
+    ]
+  },
+  "collections": [
+    {
+      "handle": "car-travel",
+      "title": "Car & Travel",
+      "seoTitle": "Car & Travel Accessories | ANTBOX",
+      "seoDescription": "Car and travel gear: a motorised retractable windscreen sunshade and a back-seat air mattress with a built-in pump.",
+      "lead": "Gear for long drives, road trips and nights away: shade the cabin, then turn the back seat into a bed.",
+      "products": [
+        "motorized-retractable-sunshade",
+        "car-air-mattress"
+      ]
+    },
+    {
+      "handle": "home-outdoor",
+      "title": "Home & Outdoor",
+      "seoTitle": "Home & Outdoor | ANTBOX",
+      "seoDescription": "For warm days at home: an above-ground family pool that sets up without tools, and a stainless steel wine chiller stick that chills without ice.",
+      "lead": "For warm days at home: a backyard pool that sets up without tools, and a wine chiller that keeps the bottle cold without ice.",
+      "products": [
+        "above-ground-family-pool",
+        "wine-chiller-stick"
+      ]
+    }
+  ]
+}

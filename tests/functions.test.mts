@@ -1,4 +1,5 @@
-// Runs both Netlify Functions against a fake Airwallex API, a fake email API and an in-memory store.
+// Runs both Netlify Functions against a fake Airwallex API, a fake email API and an in-memory store
+// (ported from Easy Deco Home's suite).
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
@@ -9,6 +10,8 @@ import { useStores, type KV } from "../netlify/lib/orders.mts";
 
 const AWX = "https://awx.test";
 const SECRET = "whsec_test_only";
+const CAB7 = "45151299797131"; // A$329
+const MIRROR = "trifold-led-makeup-mirror:pink"; // A$179
 let stores: Map<string, Map<string, any>>;
 let calls: { url: string; body: any; headers: Record<string, string> }[];
 let failEmail = 0;
@@ -34,8 +37,8 @@ beforeEach(() => {
   resetTokenCache();
   Object.assign(process.env, {
     AIRWALLEX_ENV: "demo", AIRWALLEX_API_BASE: AWX, AIRWALLEX_CLIENT_ID: "cid", AIRWALLEX_API_KEY: "key",
-    AIRWALLEX_WEBHOOK_SECRET: SECRET, RESEND_API_KEY: "re_test", ORDER_FROM_EMAIL: "Easy Deco Home <orders@easydecohome.com.au>",
-    ORDER_EMAIL: "factory@example.com",
+    AIRWALLEX_WEBHOOK_SECRET: SECRET, RESEND_API_KEY: "re_test", ORDER_FROM_EMAIL: "Your Store <orders@example.com>",
+    ORDER_EMAIL: "supplier@example.com",
   });
   globalThis.fetch = (async (input: any, init: any = {}) => {
     const url = String(input);
@@ -56,14 +59,14 @@ beforeEach(() => {
 
 const order = (over: Record<string, unknown> = {}) => ({
   country: "AU",
-  items: [{ id: "as813109-120", q: 1 }, { id: "kl810892a-80", q: 2 }],
+  items: [{ id: CAB7, q: 1 }, { id: MIRROR, q: 2 }],
   customer: { name: "Sam Test", email: "sam@example.com", phone: "0400 000 000" },
-  address: { line1: "1 Test St", line2: "", city: "Noosa Heads", region: "QLD", postcode: "4567" },
+  address: { line1: "1 Test St", line2: "", city: "Gympie", region: "QLD", postcode: "4570" },
   agree: true,
   ...over,
 });
 const post = (fn: (r: Request) => Promise<Response>, body: unknown, headers: Record<string, string> = {}) =>
-  fn(new Request("https://preview.easydecohome.com.au/.netlify/functions/x", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers }));
+  fn(new Request("https://preview.example.com/.netlify/functions/x", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers }));
 const awxCalls = () => calls.filter((c) => c.url.startsWith(AWX + "/api/v1/pa"));
 const emails = () => calls.filter((c) => c.url.includes("resend"));
 const orderStore = () => stores.get("orders-demo")!;
@@ -72,21 +75,23 @@ test("create-payment charges the server-side total, not anything the browser sen
   const r = await post(createPayment, order({ amount: 1, total: 1 }));
   const out = await r.json();
   assert.equal(r.status, 200, JSON.stringify(out));
-  const expected = 1090 + 690 * 2 + 240 * 3;
+  const expected = 329 + 179 * 2; // free delivery in Australia
   assert.equal(out.amount, expected);
   assert.equal(out.currency, "AUD");
-  assert.match(out.orderId, /^EDH-\d{6}-[A-Z2-9]{5}$/);
+  assert.equal(out.freight, 0);
+  assert.match(out.orderId, /^ST-\d{6}-[A-Z2-9]{5}$/);
   const [c] = awxCalls();
   assert.equal(c.body.amount, expected);
   assert.equal(c.body.currency, "AUD");
   assert.equal(c.body.merchant_order_id, out.orderId);
   assert.match(c.body.request_id, /^[0-9a-f-]{36}$/);
-  assert.equal(c.body.return_url, `https://preview.easydecohome.com.au/?order=${out.orderId}#paid`);
+  assert.equal(c.body.return_url, `https://preview.example.com/checkout.html?order=${out.orderId}#paid`);
   assert.equal(c.headers.Authorization, "Bearer tok");
   const saved = orderStore().get(out.orderId);
   assert.equal(saved.status, "pending");
   assert.equal(saved.intentId, "int_" + out.orderId);
   assert.equal(saved.total, expected);
+  assert.equal(saved.consumerLaw, "the Australian Consumer Law");
 });
 
 test("create-payment rejects a stale browser total without calling Airwallex", async () => {
@@ -96,14 +101,14 @@ test("create-payment rejects a stale browser total without calling Airwallex", a
   assert.equal(calls.length, 0);
 });
 
-test("create-payment validates details, terms and the tap gate", async () => {
+test("create-payment validates details and terms, and keeps New Zealand closed", async () => {
   assert.equal((await post(createPayment, order({ agree: false }))).status, 400);
   assert.equal((await post(createPayment, order({ customer: { name: "A", email: "bad", phone: "0400000000" } }))).status, 400);
   assert.equal((await post(createPayment, order({ address: { line1: "1 St", city: "X", region: "QLD", postcode: "45" } }))).status, 400);
-  assert.equal((await post(createPayment, order({ address: { line1: "1 St", city: "X", region: "Narnia", postcode: "4567" } }))).status, 400);
-  const tap = await post(createPayment, order({ items: [{ id: "tap:tall:brass", q: 1 }] }));
-  assert.equal(tap.status, 409);
-  assert.equal((await tap.json()).code, "tap_not_compliant");
+  assert.equal((await post(createPayment, order({ address: { line1: "1 St", city: "X", region: "Narnia", postcode: "4570" } }))).status, 400);
+  const nz = await post(createPayment, order({ country: "NZ", address: { line1: "1 St", city: "Auckland", region: "", postcode: "1010" } }));
+  assert.equal(nz.status, 409);
+  assert.equal((await nz.json()).code, "freight_unavailable");
   assert.equal((await post(createPayment, "not json")).status, 400);
   assert.equal(calls.length, 0);
 });
@@ -143,7 +148,7 @@ test("webhook rejects bad signatures", async () => {
   assert.equal(orderStore().get(orderId).status, "pending");
 });
 
-test("webhook marks paid, emails customer and factory once, and ignores the duplicate event", async () => {
+test("webhook marks paid, emails customer and supplier once, and ignores the duplicate event", async () => {
   const { orderId, amount } = await paidOrder();
   const raw = succeeded(orderId, amount);
   const r = await post(webhook, raw, sign(raw));
@@ -157,7 +162,9 @@ test("webhook marks paid, emails customer and factory once, and ignores the dupl
   assert.equal(sent.length, 2);
   assert.deepEqual(sent[0].body.to, ["sam@example.com"]);
   assert.match(sent[0].body.subject, new RegExp(orderId));
-  assert.deepEqual(sent[1].body.to, ["factory@example.com"]);
+  assert.match(sent[0].body.text, /Australian Consumer Law/);
+  assert.match(sent[0].body.text, /Trifold LED Makeup Mirror \(Pink\)/);
+  assert.deepEqual(sent[1].body.to, ["supplier@example.com"]);
   assert.match(sent[1].body.text, /SANDBOX TEST/);
   assert.match(sent[1].body.text, /1 Test St/);
 
@@ -170,8 +177,7 @@ test("webhook flags an amount mismatch for review instead of marking paid", asyn
   const { orderId } = await paidOrder();
   const raw = succeeded(orderId, 1);
   assert.equal((await post(webhook, raw, sign(raw))).status, 200);
-  const o = orderStore().get(orderId);
-  assert.equal(o.status, "review");
+  assert.equal(orderStore().get(orderId).status, "review");
   assert.equal(emails().length, 0);
 });
 
@@ -183,10 +189,9 @@ test("a failed email returns 500 so Airwallex retries, and the retry sends only 
   assert.equal(orderStore().get(orderId).status, "paid");
   const retry = await post(webhook, raw, sign(raw));
   assert.equal(retry.status, 200);
-  const o = orderStore().get(orderId);
-  assert.deepEqual(o.emails, { customer: "sent", factory: "sent" });
+  assert.deepEqual(orderStore().get(orderId).emails, { customer: "sent", factory: "sent" });
   assert.equal(emails().filter((c) => c.body.to[0] === "sam@example.com").length, 2); // 1 failed + 1 sent
-  assert.equal(emails().filter((c) => c.body.to[0] === "factory@example.com").length, 1);
+  assert.equal(emails().filter((c) => c.body.to[0] === "supplier@example.com").length, 1);
 });
 
 test("without email settings the order is still marked paid", async () => {
@@ -202,6 +207,6 @@ test("without email settings the order is still marked paid", async () => {
 test("webhook ignores other event types and unknown orders", async () => {
   const other = JSON.stringify({ id: "evt_x", name: "payment_intent.created", data: { object: {} } });
   assert.equal(await (await post(webhook, other, sign(other))).text(), "ignored");
-  const unknown = succeeded("EDH-000000-NOPE", 10, "evt_y");
+  const unknown = succeeded("ST-000000-NOPE", 10, "evt_y");
   assert.equal(await (await post(webhook, unknown, sign(unknown))).text(), "unmatched");
 });

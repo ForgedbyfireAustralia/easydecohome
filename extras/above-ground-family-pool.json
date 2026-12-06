@@ -1,0 +1,127 @@
+{
+  "handle": "above-ground-family-pool",
+  "title": "Above-Ground Family Pool",
+  "seoTitle": "Above-Ground Family Pool, 2 m and 3 m | ANTBOX",
+  "seoDescription": "A backyard family pool that sets up without tools. Reinforced side walls, UV-stable liner, filter pump and repair patch included; drains flat for off-season storage. 2 m and 3 m sets.",
+  "source": "Downloads/index.html (Easydecohome site draft, product 'pool'; copy and one photo imported 2026-12-06). Depth, price and stock were still placeholders there, so they are left out. The photo looks AI-generated and shows an inflatable ring pool: replace it with real supplier photos.",
+  "price": null,
+  "tagline": "A backyard pool that sets up without tools.",
+  "optionName": "Size",
+  "variants": [
+    {
+      "name": "2 m",
+      "image": 0
+    },
+    {
+      "name": "3 m",
+      "image": 0
+    }
+  ],
+  "images": [
+    {
+      "file": "pool-01.jpg",
+      "alt": "Round blue family pool filled with water on a sunny backyard lawn, with pool balls floating in it"
+    }
+  ],
+  "highlights": [
+    "2 m and 3 m sets available",
+    "Reinforced side walls, UV-stable liner",
+    "Includes filter pump and repair patch",
+    "Drains flat for off-season storage"
+  ],
+  "features": [
+    {
+      "title": "No tools to set up",
+      "text": "Unpack it on a flat patch of lawn, set it up and fill it. There's nothing to bolt together."
+    },
+    {
+      "title": "Two sizes",
+      "text": "Choose the 2 m set for a smaller yard or the 3 m set for more room to splash."
+    },
+    {
+      "title": "Built to last the summer",
+      "text": "Reinforced side walls and a UV-stable liner stand up to the sun."
+    },
+    {
+      "title": "Pump and patch included",
+      "text": "The set comes with a filter pump to help keep the water clean, plus a repair patch."
+    },
+    {
+      "title": "Packs away for winter",
+      "text": "When the season's over, drain it, fold it flat and store it until next summer."
+    }
+  ],
+  "specs": [
+    [
+      "Sizes",
+      "2 m / 3 m"
+    ],
+    [
+      "Walls",
+      "Reinforced side walls"
+    ],
+    [
+      "Liner",
+      "UV-stable"
+    ],
+    [
+      "In the box",
+      "Liner, filter pump, repair patch kit"
+    ],
+    [
+      "Setup",
+      "No tools needed"
+    ],
+    [
+      "Storage",
+      "Drains and folds flat"
+    ]
+  ],
+  "featurePage": {
+    "_help": "Long-form feature page written by _addproduct.js to pages/<slug>.html. Features, specs and the size options come from the product itself.",
+    "slug": "family-pool",
+    "seoTitle": "The Family Pool: a Backyard Pool That Sets Up Without Tools | ANTBOX",
+    "seoDescription": "Meet the above-ground family pool: no tools to set up, 2 m and 3 m sets, reinforced walls, a UV-stable liner, and a filter pump and repair patch in the box. It drains flat for winter.",
+    "eyebrow": "Summer at home",
+    "title": "The backyard pool that sets up without tools",
+    "lead": "Unpack it, set it up and fill it. Choose a 2 m or 3 m set, with a filter pump and repair patch in the box, then drain it flat when summer is over.",
+    "chips": [
+      "No tools needed",
+      "Filter pump included",
+      "2 m and 3 m sets"
+    ],
+    "featuresTitle": "Made for long summers",
+    "sizes": [
+      {
+        "name": "2 m",
+        "text": "For smaller yards and courtyards."
+      },
+      {
+        "name": "3 m",
+        "text": "More room to splash."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pick a flat spot",
+        "text": "Choose a level patch of lawn and clear away sticks and stones."
+      },
+      {
+        "title": "Set it up, no tools",
+        "text": "Unfold the liner and set it up. There is nothing to bolt together."
+      },
+      {
+        "title": "Fill it and run the pump",
+        "text": "Fill it with the garden hose, then run the included filter pump to help keep the water clean."
+      },
+      {
+        "title": "Pack it away",
+        "text": "When the season ends, drain it, fold it flat and store it until next summer."
+      }
+    ],
+    "safety": "Always supervise children in and around water, and check your local council's pool safety rules before you fill it.",
+    "pair": "wine-chiller-stick",
+    "pairTitle": "Something for the grown-ups",
+    "pairText": "While the kids are in the pool, keep a bottle cold without ice watering it down."
+  }
+}

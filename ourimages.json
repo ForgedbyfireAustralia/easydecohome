@@ -1,0 +1,22 @@
+{
+  "_help": "Our own product photos replacing the old store's photos. Each key is an old image's base name (without the __hash size suffix and extension); every size variant of it under assets/ is overwritten with our photo, cropped to the original's dimensions. Originals are kept in _originals/ (never served). Run: node _clean.js (or node _ourimages.js). Pages then mark images data-ab-img=\"ours\" (green outline) or \"old\" (red outline) while the image check is switched on.",
+  "audit": false,
+  "products": [
+    {
+      "name": "Foldable vacuum storage box (56 L)",
+      "source": "Vacuum_Storage_Box_Product_Photos_EN.pdf",
+      "dir": "assets/ours/vacuum-storage-box",
+      "replace": {
+        "antbox-vacuum-compression-storage-box-white-black-home-scenes": "01-stacked-in-wardrobe.jpg",
+        "antbox-white-vacuum-compression-storage-box-capacity-clothes-bedding": "02-56l-capacity.jpg",
+        "antbox-white-vacuum-compression-storage-box-parts-components": "03-six-design-features.jpg",
+        "antbox-compression-storage-bag-expanded-size-dimensions": "04-vacuum-bag-size.jpg",
+        "antbox-vacuum-compression-storage-box-white-black-color-options": "05-colours-and-dimensions.jpg",
+        "antbox-vacuum-compression-storage-box-dimensions-foldable-frame": "06-measurement-chart.jpg",
+        "antbox-black-vacuum-compression-storage-box-cabinet-storage": "07-3d-stacking.jpg",
+        "antbox-vacuum-compression-storage-box-electric-air-pump-clothes-bedding": "08-45w-pump.jpg",
+        "antbox-vacuum-compression-storage-box-compression-process-air-removal": "09-frees-up-space.jpg"
+      }
+    }
+  ]
+}
