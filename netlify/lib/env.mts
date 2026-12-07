@@ -17,10 +17,10 @@ export function allowExamples(): boolean {
   return airwallexEnv() !== "prod";
 }
 
-// Placeholders until the business is decided: change these, debrand.json storeName and data/shipping.json seller together.
-export const BRAND = "Your Store";
-export const DOMAIN = "[DOMAIN]";
+// Change these together with debrand.json storeName and data/shipping.json seller.
+export const BRAND = "Easy Deco Home";
+export const DOMAIN = "easydecohome.com.au";
 /** The company that sells and invoices. Must match the Airwallex account entity. */
-export const SELLER = "[SELLER NAME]";
+export const SELLER = "Pennystocks Ltd";
 /** Order numbers look like ST-261117-K7QPX */
 export const ORDER_PREFIX = "ST";

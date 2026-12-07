@@ -101,14 +101,14 @@ test("create-payment rejects a stale browser total without calling Airwallex", a
   assert.equal(calls.length, 0);
 });
 
-test("create-payment validates details and terms, and keeps New Zealand closed", async () => {
+test("create-payment validates details and terms, and refuses New Zealand (Australia only)", async () => {
   assert.equal((await post(createPayment, order({ agree: false }))).status, 400);
   assert.equal((await post(createPayment, order({ customer: { name: "A", email: "bad", phone: "0400000000" } }))).status, 400);
   assert.equal((await post(createPayment, order({ address: { line1: "1 St", city: "X", region: "QLD", postcode: "45" } }))).status, 400);
   assert.equal((await post(createPayment, order({ address: { line1: "1 St", city: "X", region: "Narnia", postcode: "4570" } }))).status, 400);
   const nz = await post(createPayment, order({ country: "NZ", address: { line1: "1 St", city: "Auckland", region: "", postcode: "1010" } }));
-  assert.equal(nz.status, 409);
-  assert.equal((await nz.json()).code, "freight_unavailable");
+  assert.equal(nz.status, 400);
+  assert.equal((await nz.json()).code, "unknown_country");
   assert.equal((await post(createPayment, "not json")).status, 400);
   assert.equal(calls.length, 0);
 });

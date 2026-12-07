@@ -1,8 +1,8 @@
 {
   "_readme": "Hand-edited. freight_per_order is the real charge in that country's currency (null = not set, checkout closed for that country). example_freight_per_order is used in the Airwallex sandbox / local preview only. lead_time is shown at checkout and in emails: replace the [bracketed] placeholder with the real delivery time.",
-  "merchant_country": "AU",
-  "_merchant_country": "Two-letter country of the Airwallex account that takes the payments. Apple Pay and Google Pay need it to match. Placeholder until the seller is decided.",
-  "seller": "[SELLER NAME]",
+  "merchant_country": "HK",
+  "_merchant_country": "Two-letter country of the Airwallex account that takes the payments (Pennystocks Ltd, Hong Kong). Apple Pay and Google Pay need it to match.",
+  "seller": "Pennystocks Ltd",
   "countries": [
     {
       "code": "AU",
@@ -10,7 +10,7 @@
       "currency": "AUD",
       "freight_per_order": 0,
       "example_freight_per_order": null,
-      "lead_time": "[DELIVERY TIME]",
+      "lead_time": "4–8 weeks",
       "region_label": "State or territory",
       "regions": [
         "ACT",

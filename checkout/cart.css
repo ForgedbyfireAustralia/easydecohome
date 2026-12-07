@@ -99,6 +99,7 @@ html.abc-lock { overflow: hidden; }
 .abc-f input:focus, .abc-f select:focus { outline: none; border-color: var(--ab-ink, #161514); box-shadow: 0 0 0 3px rgba(210, 198, 146, .45); }
 .abc-agree { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; line-height: 1.5; margin-bottom: 6px; }
 .abc-agree input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ab-ink, #161514); }
+.abc-agree a { color: var(--ab-ink, #161514); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .abc-review { margin: 0; line-height: 1.6; }
 .abc-paybox { border: 1.5px solid rgba(22, 21, 20, .12); border-radius: 12px; padding: 16px; }
 .abc-paybox > b { display: block; margin-bottom: 12px; font-size: 17px; }

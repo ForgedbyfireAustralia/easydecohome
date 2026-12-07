@@ -45,11 +45,22 @@ test("production (no examples) refuses unpriced items; a real price wins", () =>
   assert.equal(q2.example, false);
 });
 
-test("NZ is blocked until NZ freight is set, even in the sandbox", () => {
+test("Australia only: New Zealand orders are refused", () => {
+  assert.deepEqual(shipping.countries.map((c) => c.code), ["AU"]);
   const q = P.quote({ country: "NZ", items: [{ id: CAB7, q: 1 }] }, ctx());
   assert.equal(q.ok, false);
+  assert.equal(q.code, "unknown_country");
+});
+
+test("a country is blocked until its freight is set, even in the sandbox", () => {
+  // NZ added back as data/shipping.json would hold it if New Zealand were switched on again
+  const nzClosed = { code: "NZ", name: "New Zealand", currency: "NZD", freight_per_order: null, example_freight_per_order: null, lead_time: "4–8 weeks", region_label: "Region", regions: [], postcode_pattern: "^\\d{4}$", consumer_law: "the Consumer Guarantees Act" };
+  const closed = clone(shipping);
+  closed.countries.push(nzClosed);
+  const q = P.quote({ country: "NZ", items: [{ id: CAB7, q: 1 }] }, ctx({ shipping: closed }));
+  assert.equal(q.ok, false);
   assert.equal(q.code, "freight_unavailable");
-  const ship = clone(shipping);
+  const ship = clone(closed);
   ship.countries.find((c) => c.code === "NZ").freight_per_order = 29;
   const q2 = P.quote({ country: "NZ", items: [{ id: CAB7, q: 1 }] }, ctx({ shipping: ship }));
   assert.equal(q2.ok, true);
