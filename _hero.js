@@ -34,7 +34,6 @@ const HERO = `<div class="ab-lux" data-ab-hero>
         <a class="ab-lux__btn ab-lux__btn--line" href="collections/best-sellers.html">Best sellers</a>
       </div>
       <ul class="ab-lux__facts">
-        <li>${said('shipping')}</li>
         <li>${said('returns')}</li>
         <li>${said('tax')}</li>
       </ul>

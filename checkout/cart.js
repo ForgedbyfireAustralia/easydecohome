@@ -280,7 +280,7 @@
         field('postcode', 'Postcode', 'inputmode="numeric" maxlength="8" autocomplete="postal-code"') + '</div>' +
         '<p class="abc-note">' + (q.ok ? 'Delivery to ' + esc(c.name) + ': <b>' + (q.freight === 0 ? 'free' : money(q.freight, c.currency)) + '</b>. ' : '') + 'Usually arrives in ' + ph(c.lead_time) + '. We\'ll email tracking once it\'s on its way.</p></section>' +
       '<section class="abc-step"><h2><i>3</i>Payment</h2>' +
-        '<label class="abc-agree"><input type="checkbox" id="co-agree"' + (co.agree ? ' checked' : '') + '><span>I agree to the <a href="' + ROOT + 'pages/terms-and-conditions.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="' + ROOT + 'pages/returns-and-refunds.html" target="_blank" rel="noopener">Returns &amp; Refunds policy</a> of ' + ph(SHIP.seller) + '. My rights under ' + esc(c.consumer_law) + ' aren\'t affected.</span></label>' +
+        '<label class="abc-agree"><input type="checkbox" id="co-agree"' + (co.agree ? ' checked' : '') + '><span>I agree to the <a href="' + ROOT + 'pages/terms-and-conditions.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="' + ROOT + 'pages/returns-and-refunds.html" target="_blank" rel="noopener">Returns &amp; Refunds policy</a> of ' + ph(SHIP.seller) + '.</span></label>' +
         '<p class="abc-err" id="coErr" role="alert">' + (q.ok ? '' : esc(q.error)) + '</p>' +
         (p && p.mode === 'test'
           ? '<div class="abc-paybox"><b>Preview mode</b><p class="abc-note">Card payments run on Netlify, so they aren\'t available in this local preview. Place a test order to check the flow: no payment is taken and nothing is sent.</p><button type="button" class="abc-btn" data-testorder>Place test order (no payment)</button></div>'

@@ -238,6 +238,30 @@ const replaceMain = (html, main) => {
 const NZ_ON = L.newZealand !== false;
 const LOCALE_SCRIPT = `<!-- ab-locale --><script>window.AB_LOCALE=${JSON.stringify({ copy: COPY, payments: L.copy.payments, nz: NZ_ON })};</script><!-- /ab-locale -->`;
 
+// Owner (2026-12-07): the delivery time stays in the policies and checkout, not on the banners,
+// hero or product pages. Top announcement bar shows the cancel-before-dispatch line instead; the
+// scrolling strip and the product "✔" lists drop it; the product icon row loses its delivery card.
+function dropDeliveryBanner(html) {
+  html = html.replace(/(<span class="announcement"\s*>)<span class="ab-region" data-k="shipping"[^>]*>[^<]*<\/span>/g, (m, open) => open + regionSpan('returns'));
+  html = html.replace(/<span class="ab-region" data-k="shipping"[^>]*>[^<]*<\/span>\s*\|\s*/g, '');
+  html = html.replace(/✔ <span class="ab-region" data-k="shipping"[^>]*>[^<]*<\/span>\s*<br\/>/g, '');
+  html = html.replace(/\s*<p>Shipping: <span class="ab-region" data-k="shipping"[^>]*>[^<]*<\/span><\/p>/g, '');
+  // icon card whose heading is the delivery promise: cut from its <div to the next card's <div
+  let at;
+  while ((at = html.search(/<span class="ab-region" data-k="shippingShort"[^>]*>[^<]*<\/span><\/span>\s*<\/h3>/)) >= 0) {
+    const id = html.slice(0, at).match(/id="(element-image_\w+)"(?![\s\S]*id="element-image_)/);
+    if (!id) break;
+    const start = html.lastIndexOf('<div', html.lastIndexOf(`id="${id[1]}"`, at));
+    const next = html.indexOf('id="element-image_', at);
+    if (start < 0 || next < 0) break;
+    const end = html.lastIndexOf('<div', next);
+    const grid = html.lastIndexOf('grid-3 ', start);
+    html = html.slice(0, start) + html.slice(end);
+    if (grid >= 0 && start - grid < 2000) html = html.slice(0, grid) + 'grid-2 ' + html.slice(grid + 'grid-3 '.length);
+  }
+  return html;
+}
+
 // ---------- run ----------
 function pages(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -257,6 +281,7 @@ for (const f of pages(ROOT)) {
   // (the Delivery & Returns page is now the owner's Shipping & Delivery policy, written by _policies.js)
   html = rekeyRegions(html);
   html = localiseHtml(html);
+  html = dropDeliveryBanner(html);
   if (rel === 'index.html') {
     html = html.replace(/<!-- ab-regions -->[\s\S]*?<!-- \/ab-regions -->\n?/g, '');
     const faq = html.match(/<div id="shopify-section-[^"]*__content_toggles_[^"]*"/);

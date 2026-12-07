@@ -100,7 +100,6 @@
     wrap.insertBefore(el('<a href="' + url('collections/best-sellers.html') + '" class="button button--solid ab-btn-gold"><span>Shop Best Sellers</span></a>'), about);
     wrap.insertAdjacentElement('afterend', el(
       '<ul class="ab-chips">' +
-        '<li>' + ICON.truck + said('shipping') + '</li>' +
         '<li>' + ICON.ret + said('returns') + '</li>' +
         '<li>' + ICON.tag + said('tax') + '</li>' +
       '</ul>'
@@ -141,7 +140,6 @@
     if (form && !document.querySelector('.ab-trust')) {
       form.insertAdjacentElement('afterend', el(
         '<ul class="ab-trust" aria-label="Delivery, returns and payment">' +
-          '<li>' + ICON.truck + '<span>' + said('shipping') + '</span></li>' +
           '<li>' + ICON.ret + '<span><a href="' + url('pages/shipping-amp-delivery-policy.html') + '">' + said('returns') + '</a></span></li>' +
           '<li>' + ICON.tag + '<span>' + said('tax') + '</span></li>' +
           '<li>' + ICON.card + '<span>Visa, Mastercard &amp; Amex</span></li>' +
