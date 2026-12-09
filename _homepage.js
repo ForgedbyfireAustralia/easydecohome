@@ -74,10 +74,13 @@ function categoriesHtml() {
 function productInfo(handle) {
   const c = CAT.products.find((p) => p.handle === handle);
   if (c) {
-    const aud = c.variants.map((v) => v.example_prices.AUD).filter((n) => n != null);
+    // the owner's real A$ prices (prices.json, via _checkout.js) win over the example prices
+    const real = c.variants.map((v) => (v.prices || {}).AUD).filter((n) => typeof n === 'number');
+    const aud = real.length ? real : c.variants.map((v) => v.example_prices.AUD).filter((n) => n != null);
     const nzd = c.variants.map((v) => v.example_prices.NZD).filter((n) => n != null);
-    const lo = Math.min(...aud), hi = Math.max(...aud), loN = Math.min(...nzd);
-    const span = `<span class="ab-price" data-aud="${fmt('A$', lo)}" data-nzd="${fmt('NZ$', loN)}">${fmt('A$', lo)}</span>`;
+    const lo = Math.min(...aud), hi = Math.max(...aud);
+    const nz = real.length ? fmt('A$', lo) : fmt('NZ$', Math.min(...nzd)); // NZ is off; no real NZ$ prices
+    const span = `<span class="ab-price" data-aud="${fmt('A$', lo)}" data-nzd="${nz}">${fmt('A$', lo)}</span>`;
     return { title: c.title, image: c.image, price: (hi > lo ? 'From ' : '') + span, isNew: c.image.startsWith('assets/extras/') };
   }
   const x = path.join(ROOT, 'extras', handle + '.json');

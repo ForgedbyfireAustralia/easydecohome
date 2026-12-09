@@ -10,6 +10,7 @@
 @import url('extras.css');
 @import url('locale.css');
 @import url('ourimages.css');
+@import url('nav.css');
 
 html:root {
   --ab-ink: #161514;

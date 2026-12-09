@@ -80,6 +80,15 @@ require('./_homepage.js');
 // then swap in our own product photos and mark ours/old for the image check (ourimages.json)
 require('./_ourimages.js');
 
+// theme product pages: short buy box, details + FAQs below, desktop photo viewer (modern/pdp.*)
+require('./_pdp.js');
+
+// the main menu on every page: department bar on desktop, grouped drawer on phones (nav.json)
+require('./_nav.js');
+
+// the owner's real A$ prices (prices.json) on every price shown for those products
+require('./_realprices.js');
+
 // last: the store's own policy pages and footer policy links (policies.json), so no earlier
 // step rewrites the policy text
 require('./_policies.js');

@@ -22,9 +22,28 @@ const T = {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const usd = (n) => '$' + n.toFixed(2);
 const imgPath = (p, file) => `../assets/extras/${p.handle}/${file}`;
-// A product with no "price" in its JSON is shown as "Price coming soon" with an enquiry
-// button instead of add-to-cart, and is left out of the checkout catalogue (_checkout.js).
-const isPriced = (p) => typeof p.price === 'number';
+// Real A$ prices per option come from prices.json ("<handle>:<option in lower case>"). Without
+// one, a "price" (USD) in the product's JSON gives an example price that _localise.js converts.
+// A product with neither is shown as "Price coming soon" with an enquiry button instead of
+// add-to-cart, and is left out of the checkout catalogue (_checkout.js).
+const REAL = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'prices.json'), 'utf8')).AUD || {}; } catch (e) { return {}; } })();
+const realOf = (p, v) => { const n = REAL[`${p.handle}:${v.name.toLowerCase()}`]; return typeof n === 'number' && n > 0 ? n : null; };
+const reals = (p) => (p.variants || []).map((v) => realOf(p, v)).filter((n) => n != null);
+const hasReal = (p) => reals(p).length > 0;
+const isPriced = (p) => hasReal(p) || typeof p.price === 'number';
+const aud = (n) => 'A$' + n.toLocaleString('en-AU', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const audSpan = (n) => `<span class="ab-price" data-aud="${aud(n)}" data-nzd="${aud(n)}">${aud(n)}</span>`;
+// what a listing shows: the real price ("From" when options differ), or the example price
+const nowHtml = (p) => {
+  if (!hasReal(p)) return usd(p.price);
+  const r = reals(p);
+  return (new Set(r).size > 1 ? 'From ' : '') + audSpan(Math.min(...r));
+};
+// a "was" price only goes with example prices: real prices are shown as they are, with no made-up saving
+const wasPrice = (p) => (!hasReal(p) && typeof p.compareAt === 'number' && typeof p.price === 'number' && p.compareAt > p.price ? p.compareAt : null);
+// the option selected when the page opens: the first one that can be bought
+const firstIndex = (p) => (hasReal(p) ? Math.max(0, p.variants.findIndex((v) => realOf(p, v) != null)) : 0);
+const unitHtml = (p, i) => (hasReal(p) ? audSpan(realOf(p, p.variants[i])) : usd(p.price));
 const STORE_EMAIL = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'debrand.json'), 'utf8')).email || 'hello@easydecohome.com.au'; } catch (e) { return 'hello@easydecohome.com.au'; }
 })();
@@ -34,6 +53,14 @@ const SOON = 'Price coming soon';
 function renderMain(p) {
   const imgs = p.images;
   const priced = isPriced(p);
+  const sel = firstIndex(p);
+  const was = wasPrice(p);
+  // with real prices, each option carries its own; an option without one can't be picked yet
+  const optAttrs = (v) => {
+    if (!hasReal(p)) return '';
+    const n = realOf(p, v);
+    return n == null ? ' disabled data-off' : ` data-price="${aud(n)}"`;
+  };
   // colour options get a dot; other options (sizes, widths) are plain text pills
   const dot = (v) => (v.swatch ? `<span class="abx-swatch__dot" style="--swatch:${v.swatch}"></span>` : '');
   const slides = imgs.map((im, i) => `
@@ -44,12 +71,15 @@ function renderMain(p) {
           <button type="button" class="abx-thumb${i === 0 ? ' is-active' : ''}" data-index="${i}" aria-label="Show image ${i + 1} of ${imgs.length}">
             <img src="${imgPath(p, im.file)}" alt="" width="96" height="96" loading="lazy">
           </button>`).join('');
-  const swatches = p.variants.map((v, i) => `
-              <label class="abx-swatch${v.swatch ? '' : ' abx-swatch--text'}">
-                <input type="radio" name="abx-${p.optionName.toLowerCase()}" value="${esc(v.name)}" data-image="${v.image}"${i === 0 ? ' checked' : ''}>
+  const swatches = p.variants.map((v, i) => {
+    const off = hasReal(p) && realOf(p, v) == null;
+    return `
+              <label class="abx-swatch${v.swatch ? '' : ' abx-swatch--text'}${off ? ' abx-swatch--off' : ''}"${off ? ' title="Not available yet"' : ''}>
+                <input type="radio" name="abx-${p.optionName.toLowerCase()}" value="${esc(v.name)}" data-image="${v.image}"${optAttrs(v)}${i === sel ? ' checked' : ''}>
                 ${dot(v)}
-                <span class="abx-swatch__name">${esc(v.name)}</span>
-              </label>`).join('');
+                <span class="abx-swatch__name">${esc(v.name)}</span>${off ? '<span class="visually-hidden"> (not available yet)</span>' : ''}
+              </label>`;
+  }).join('');
   const highlights = p.highlights.map((h) => `<li>${esc(h)}</li>`).join('');
   const features = p.features.map((f) => `
           <div class="abx-feature"><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></div>`).join('');
@@ -68,8 +98,8 @@ function renderMain(p) {
   </section>
 ` : '';
   const priceHtml = priced
-    ? `<span class="product-price--original"><span class="visually-hidden">Sale price:</span> ${usd(p.price)}</span>
-          <del class="product-price--compare"><span class="visually-hidden">Regular price:</span><span>${usd(p.compareAt)}</span></del>`
+    ? `<span class="product-price--original"><span class="visually-hidden">${was ? 'Sale price' : 'Price'}:</span> <span data-abx-price>${unitHtml(p, sel)}</span></span>${was ? `
+          <del class="product-price--compare"><span class="visually-hidden">Regular price:</span><span>${usd(was)}</span></del>` : ''}`
     : `<span class="product-price--original abx-soon">${SOON}</span>`;
   const formHtml = priced
     ? `<div class="product-form abx-form">
@@ -79,7 +109,7 @@ function renderMain(p) {
           <button type="button" data-qty="1" aria-label="Increase quantity">+</button>
         </div>
         <button type="button" class="add-to-cart button button--solid" data-abx-add>
-          <span class="button__text">Add to cart &middot; ${usd(p.price)}</span>
+          <span class="button__text">Add to cart &middot; <span data-abx-price>${unitHtml(p, sel)}</span></span>
         </button>
       </div>`
     : `<div class="product-form abx-form abx-form--enquire">
@@ -91,10 +121,10 @@ function renderMain(p) {
   const stickyBtn = priced
     ? '<button type="button" class="button button--solid" data-abx-add tabindex="-1">Add to cart</button>'
     : `<a class="button button--solid" href="${esc(enquireHref(p))}" tabindex="-1">Ask about it</a>`;
-  const stickyPrice = priced ? `${usd(p.price)} <del>${usd(p.compareAt)}</del>` : SOON;
+  const stickyPrice = priced ? `<span data-abx-price>${unitHtml(p, sel)}</span>${was ? ` <del>${usd(was)}</del>` : ''}` : SOON;
   const options = p.variants.length > 1 ? `
       <fieldset class="abx-options">
-        <legend>${esc(p.optionName)}: <strong data-abx-selected>${esc(p.variants[0].name)}</strong></legend>
+        <legend>${esc(p.optionName)}: <strong data-abx-selected>${esc(p.variants[sel].name)}</strong></legend>
         <div class="abx-swatches">${swatches}
         </div>
       </fieldset>
@@ -174,8 +204,16 @@ ${reels}
 
   var label = document.querySelector('[data-abx-selected]');
   document.querySelectorAll('.abx-swatch input').forEach(function (r) {
-    r.addEventListener('change', function () { label.textContent = r.value; show(+r.dataset.image); });
+    r.addEventListener('change', function () {
+      label.textContent = r.value; show(+r.dataset.image);
+      // each option has its own real price: show it in the price, the button and the sticky bar
+      if (r.dataset.price) document.querySelectorAll('[data-abx-price]').forEach(function (el) {
+        el.innerHTML = '<span class="ab-price" data-aud="' + r.dataset.price + '" data-nzd="' + r.dataset.price + '">' + r.dataset.price + '</span>';
+      });
+    });
   });
+  var picked = document.querySelector('.abx-swatch input:checked');
+  if (picked && picked.dataset.image && +picked.dataset.image !== current) show(+picked.dataset.image);
 
   var qty = document.querySelector('[data-abx-qty]');
   document.querySelectorAll('[data-qty]').forEach(function (b) {
@@ -229,7 +267,12 @@ function renderPage(p, spec) {
   html = html.split(T.url).join(url);
   html = html.split(T.image).join(spec ? spec.image : imgPath(p, p.images[0].file));
   if (spec) html = html.replace('<meta property="og:type" content="product">', '<meta property="og:type" content="website">');
-  if (isPriced(p)) {
+  if (hasReal(p) && !spec) {
+    // real A$ price: marked data-ab-aud so _localise.js leaves it as it is
+    const n = realOf(p, p.variants[firstIndex(p)]);
+    html = html.replace(/<meta property="og:price:amount" content="[^"]*"(?: data-ab-aud)?/, `<meta property="og:price:amount" content="${n.toFixed(2)}" data-ab-aud`);
+    html = html.replace(/(<meta property="og:price:currency" content=")[^"]*"/, '$1AUD"');
+  } else if (isPriced(p) && typeof p.price === 'number') {
     html = html.split(`content="${T.price}"`).join(`content="${p.price.toFixed(2)}"`);
     // the template may already be localised (A$ figure + marker): reset to this product's USD price
     html = html.replace(/(<meta property="og:price:amount" content=")[^"]*"(?: data-ab-aud)?/, `$1${p.price.toFixed(2)}"`);
@@ -258,9 +301,10 @@ function cardHtml(p) {
   // optional "cardImage": index of a clean lifestyle photo for listing cards (images[0] may be an infographic)
   const ci = Number.isInteger(p.cardImage) && p.images[p.cardImage] ? p.cardImage : 0;
   const priced = isPriced(p);
-  const badge = priced ? `
-    <span class="product-item__badges"><span class="product-item__badge">-${Math.round((1 - p.price / p.compareAt) * 100)}%</span></span>` : '';
-  const price = priced ? `<span>${usd(p.price)}</span> <del>${usd(p.compareAt)}</del>` : `<span class="abx-soon">${SOON}</span>`;
+  const was = wasPrice(p);
+  const badge = was ? `
+    <span class="product-item__badges"><span class="product-item__badge">-${Math.round((1 - p.price / was) * 100)}%</span></span>` : '';
+  const price = priced ? `<span>${nowHtml(p)}</span>${was ? ` <del>${usd(was)}</del>` : ''}` : `<span class="abx-soon">${SOON}</span>`;
   const colours = p.variants.filter((v) => v.swatch);
   const dots = colours.length > 1 ? `
     <div class="abx-card__swatches" aria-label="${colours.length} ${esc(p.optionName.toLowerCase())}s">${colours.map((v) => `<span style="--swatch:${v.swatch}" title="${esc(v.name)}"></span>`).join('')}</div>` : '';
@@ -296,13 +340,14 @@ function addCard(p) {
 function spotlightHtml(p) {
   const img = (f) => `assets/extras/${p.handle}/${f}`;
   const href = `products/${p.handle}.html`;
-  const pct = Math.round((1 - p.price / p.compareAt) * 100);
+  const was = wasPrice(p);
+  const pct = was ? Math.round((1 - p.price / was) * 100) : 0;
   const dots = p.variants.map((v, i) => `<button type="button" class="abx-spot__dot${i === 0 ? ' is-active' : ''}" style="--swatch:${v.swatch}" data-src="${img(p.images[v.image].file)}" data-alt="${esc(p.images[v.image].alt)}" aria-label="Show ${esc(v.name)}" aria-pressed="${i === 0}"></button>`).join('');
   return `<!-- abx-spotlight:${p.handle} --><section class="abx-spot container--large" aria-labelledby="abx-spot-${p.handle}">
   <div class="abx-spot__card">
     <a class="abx-spot__media" href="${href}" tabindex="-1" aria-hidden="true">
       <img src="${img(p.images[0].file)}" alt="${esc(p.images[0].alt)}" width="1080" height="1080" loading="lazy" data-abx-spot-img>
-      <span class="product-item__badge abx-spot__badge">-${pct}%</span>
+${pct ? `      <span class="product-item__badge abx-spot__badge">-${pct}%</span>` : ''}
     </a>
     <div class="abx-spot__body">
       <span class="abx-spot__eyebrow">New arrival</span>
@@ -311,7 +356,7 @@ function spotlightHtml(p) {
       <ul class="abx-spot__list">${p.highlights.slice(0, 3).map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       <div class="abx-spot__colors"><span>${p.variants.length} colors</span>${dots}</div>
       <div class="abx-spot__buy">
-        <div class="abx-spot__price"><strong>${usd(p.price)}</strong> <del>${usd(p.compareAt)}</del></div>
+        <div class="abx-spot__price"><strong>${nowHtml(p)}</strong>${was ? ` <del>${usd(was)}</del>` : ''}</div>
         <a class="button button--solid abx-spot__cta" href="${href}">Shop the mirror</a>
       </div>
     </div>
@@ -348,12 +393,13 @@ const DUO = {
   eyebrow: 'New to the range',
   title: 'Keep your cool, in the car and at the table',
   lead: 'Two new arrivals for the hottest months. Prices are on the way: ask about either one and we’ll get back to you.',
+  leadPriced: 'Two new arrivals for the hottest months, ready to order now.',
 };
 function duoHtml(list) {
   const tiles = list.map((p) => {
     const h = p.homepageFeature;
     const href = `products/${p.handle}.html`;
-    const price = isPriced(p) ? `<span class="abx-duo__price">${usd(p.price)}</span>` : `<span class="abx-duo__soon">${SOON}</span>`;
+    const price = isPriced(p) ? `<span class="abx-duo__price">${nowHtml(p)}</span>` : `<span class="abx-duo__soon">${SOON}</span>`;
     return `
     <article class="abx-duo__tile">
       <a class="abx-duo__media" href="${href}" tabindex="-1" aria-hidden="true">
@@ -378,7 +424,7 @@ function duoHtml(list) {
   <div class="abx-duo__head">
     <span class="abx-duo__eyebrow">${esc(DUO.eyebrow)}</span>
     <h2 id="abx-duo-title" class="abx-duo__title">${esc(DUO.title)}</h2>
-    <p class="abx-duo__lead">${esc(DUO.lead)}</p>
+    <p class="abx-duo__lead">${esc(list.every(isPriced) ? DUO.leadPriced : DUO.lead)}</p>
   </div>
   <div class="abx-duo__grid">${tiles}
   </div>
@@ -457,7 +503,7 @@ function featureMain(p) {
   const pair = F.pair && byHandle[F.pair];
   if (F.pair && !pair) throw new Error(`feature ${F.slug}: no extras/${F.pair}.json`);
   const inBox = (p.specs.find(([k]) => k === 'In the box') || [])[1];
-  const price = isPriced(p) ? `<strong class="abx-feat__price">${usd(p.price)}</strong>` : `<span class="abx-feat__soon">${SOON}</span>`;
+  const price = isPriced(p) ? `<strong class="abx-feat__price">${nowHtml(p)}</strong>` : `<span class="abx-feat__soon">${SOON}</span>`;
   const ask = isPriced(p) ? '' : `<a class="abx-feat__ghost" href="${esc(enquireHref(p))}">Ask about it</a>`;
   return `
     <main id="main" class="main-content">

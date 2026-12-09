@@ -6,3 +6,6 @@ node_modules/
 _crawl.log
 _failed.txt
 _preview-*.jpg
+
+# internal price lists (not for the public site)
+Easy Deco Home - price list*

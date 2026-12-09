@@ -10,8 +10,9 @@ import { useStores, type KV } from "../netlify/lib/orders.mts";
 
 const AWX = "https://awx.test";
 const SECRET = "whsec_test_only";
-const CAB7 = "45151299797131"; // A$329
-const MIRROR = "trifold-led-makeup-mirror:pink"; // A$179
+const CAB7 = "45151299797131"; // real price A$439 (prices.json)
+const UNPRICED = "45313861746827"; // Double Row Shoe Box, 4 Tiers: example price only (A$139)
+const MIRROR = "trifold-led-makeup-mirror:pink"; // real price A$179
 let stores: Map<string, Map<string, any>>;
 let calls: { url: string; body: any; headers: Record<string, string> }[];
 let failEmail = 0;
@@ -75,7 +76,7 @@ test("create-payment charges the server-side total, not anything the browser sen
   const r = await post(createPayment, order({ amount: 1, total: 1 }));
   const out = await r.json();
   assert.equal(r.status, 200, JSON.stringify(out));
-  const expected = 329 + 179 * 2; // free delivery in Australia
+  const expected = 439 + 179 * 2; // real prices, free delivery in Australia
   assert.equal(out.amount, expected);
   assert.equal(out.currency, "AUD");
   assert.equal(out.freight, 0);
@@ -115,7 +116,7 @@ test("create-payment validates details and terms, and refuses New Zealand (Austr
 
 test("production never charges example prices", async () => {
   process.env.AIRWALLEX_ENV = "prod";
-  const r = await post(createPayment, order());
+  const r = await post(createPayment, order({ items: [{ id: CAB7, q: 1 }, { id: UNPRICED, q: 1 }] }));
   assert.equal(r.status, 409);
   assert.equal((await r.json()).code, "no_price");
   assert.equal(calls.length, 0);

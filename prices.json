@@ -1,0 +1,48 @@
+{
+  "_readme": "The owner's real selling prices in Australian dollars (GST included), one per product option, keyed by the option id in data/products.json (\"<handle>:<option in lower case>\" for the products in extras/). An option left out has no real price: the site keeps showing its example price, and it can't be bought outside the sandbox. Source: the owner's marked-up price list PDF, 8 Dec 2026. Rebuild with: node _clean.js",
+  "AUD": {
+    "45151299928203": 499,
+    "45151299960971": 499,
+
+    "45139420381323": 249,
+    "45139420414091": 299,
+
+    "45151299797131": 439,
+    "45151299829899": 439,
+
+    "45313303511179": 259,
+    "45313303543947": 329,
+    "45313303576715": 399,
+    "45313303609483": 459,
+
+    "45127162921099": 599,
+    "45127162953867": 629,
+
+    "49094458310795": 169,
+    "49094458343563": 309,
+    "49094458376331": 499,
+
+    "44444281045131": 299,
+    "44444281176203": 999,
+
+    "trifold-led-makeup-mirror:white": 179,
+    "trifold-led-makeup-mirror:black": 179,
+    "trifold-led-makeup-mirror:pink": 179,
+
+    "above-ground-family-pool:2 m": 1500,
+    "above-ground-family-pool:3 m": 1600,
+
+    "car-air-mattress:black": 199,
+    "car-air-mattress:grey": 199,
+    "car-air-mattress:beige": 199,
+    "car-air-mattress:orange": 199,
+
+    "motorized-retractable-sunshade:1240 mm": 499,
+    "motorized-retractable-sunshade:1280 mm": 509,
+    "motorized-retractable-sunshade:1310 mm": 519,
+    "motorized-retractable-sunshade:1346 mm": 529,
+    "motorized-retractable-sunshade:1390 mm": 539,
+
+    "wine-chiller-stick:stainless steel": 99
+  }
+}

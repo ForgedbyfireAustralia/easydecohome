@@ -55,6 +55,9 @@
 .abx-swatch:has(input:checked) { border-color: var(--ab-ink); box-shadow: 0 0 0 1px var(--ab-ink); }
 .abx-swatch:has(input:focus-visible) { outline: 2px solid var(--ab-gold-deep); outline-offset: 2px; }
 .abx-swatch--text { padding: 9px 16px; }
+/* an option with no price yet (prices.json): shown, but it can't be picked */
+.abx-swatch--off { opacity: .45; border-style: dashed; }
+.abx-swatch--off input { cursor: not-allowed; }
 
 /* products without a price yet: "Price coming soon" + an enquiry button instead of add-to-cart */
 .abx-soon { font-weight: 700; color: var(--ab-ink); }

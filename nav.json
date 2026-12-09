@@ -1,0 +1,31 @@
+{
+  "_help": "Main menu for every page, built by _nav.js (run from _clean.js). Desktop: a bar across the page; items with 'children' open a panel (image tiles when the children have an 'image'). Phones: the menu drawer groups the same items. Paths are from the site root; _nav.js makes them relative per page. 'help' is the small group of service links at the bottom of the phone drawer and in the desktop Help panel.",
+  "items": [
+    { "label": "Shop all", "href": "collections/all.html" },
+    {
+      "label": "Shoe storage",
+      "children": [
+        { "label": "Shoe boxes", "href": "collections/foldable-shoe-box.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_foldable_shoe_box_series__0f2623d3.jpg" },
+        { "label": "Sneaker display cases", "href": "collections/led-smart-shoe-display-boxes.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_led_smart_shoe_box_series-01__0f2623d3.jpg" }
+      ]
+    },
+    {
+      "label": "Wardrobes & clothes",
+      "children": [
+        { "label": "Wardrobes", "href": "collections/modular-wardrobes.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_modular_wardrobe_series__0f2623d3.jpg" },
+        { "label": "Vacuum storage", "href": "collections/antbox-folding-compression-storage-box.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox-vacuum-compression-storage-boxes-clothes-bedding__0f2623d3.jpg" }
+      ]
+    },
+    { "label": "Beauty", "href": "products/trifold-led-makeup-mirror.html" },
+    { "label": "Car & travel", "href": "collections/car-travel.html" },
+    { "label": "Home & outdoor", "href": "collections/home-outdoor.html" },
+    { "label": "Best sellers", "href": "collections/best-sellers.html" }
+  ],
+  "help": [
+    { "label": "Shipping & delivery", "href": "pages/shipping-amp-delivery-policy.html" },
+    { "label": "Returns & refunds", "href": "pages/returns-and-refunds.html" },
+    { "label": "FAQs", "href": "pages/faqs.html" },
+    { "label": "Contact us", "href": "pages/contact.html" },
+    { "label": "About us", "href": "pages/about-us.html" }
+  ]
+}

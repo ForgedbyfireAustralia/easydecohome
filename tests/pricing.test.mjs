@@ -10,12 +10,21 @@ const products = JSON.parse(readFileSync(new URL("../data/products.json", import
 const shipping = JSON.parse(readFileSync(new URL("../data/shipping.json", import.meta.url)));
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const ctx = (over = {}) => ({ products, shipping, allowExamples: true, ...over });
-const CAB7 = "45151299797131"; // 8 Tier Shoe Cabinet, 7 Tiers: shown at A$329 / NZ$399
-const MIRROR = "trifold-led-makeup-mirror:pink"; // A$179 / NZ$219
+const CAB7 = "45151299797131"; // 8 Tier Shoe Cabinet, 7 Tiers: real price A$439 (prices.json); example A$329 / NZ$399
+const MIRROR = "trifold-led-makeup-mirror:pink"; // real price A$179
+const UNPRICED = "45313861746827"; // Double Row Shoe Box, 4 Tiers: example price only, A$139
 const variant = (p, id) => p.products.flatMap((x) => x.variants).find((v) => v.id === id);
+const REAL = JSON.parse(readFileSync(new URL("../prices.json", import.meta.url))).AUD;
 
-test("every variant has example A$ and NZ$ prices that match the site's rounding (ends in 9)", () => {
+test("every variant has a real A$ price or an example price that matches the site's rounding (ends in 9)", () => {
   for (const p of products.products) for (const v of p.variants) {
+    const real = v.prices.AUD;
+    if (real != null) assert.ok(typeof real === "number" && real > 0, `${p.handle} ${v.id} real=${real}`);
+    if (v.example_prices.AUD == null) {
+      // added products with no example price: buyable only with a real price
+      assert.equal(v.available, real != null, `${p.handle} ${v.id} has no price but is available`);
+      continue;
+    }
     for (const cur of ["AUD", "NZD"]) {
       const n = v.example_prices[cur];
       assert.ok(Number.isInteger(n) && n > 0 && (n < 20 || n % 10 === 9), `${p.handle} ${v.id} ${cur}=${n}`);
@@ -23,25 +32,32 @@ test("every variant has example A$ and NZ$ prices that match the site's rounding
   }
 });
 
-test("AU order in the sandbox: example prices, free delivery", () => {
+test("data/products.json carries exactly the real prices in prices.json", () => {
+  const got = Object.fromEntries(products.products.flatMap((p) => p.variants).filter((v) => v.prices.AUD != null).map((v) => [v.id, v.prices.AUD]));
+  const want = Object.fromEntries(Object.entries(REAL).filter(([, n]) => typeof n === "number" && n > 0));
+  assert.deepEqual(got, want);
+});
+
+test("AU order in the sandbox: real prices win, unpriced items use example prices, free delivery", () => {
   const q = P.quote({ country: "AU", items: [{ id: CAB7, q: 1 }, { id: MIRROR, q: 2 }] }, ctx());
   assert.equal(q.ok, true, q.error);
   assert.equal(q.currency, "AUD");
-  assert.equal(q.subtotal, 329 + 179 * 2);
+  assert.equal(q.subtotal, 439 + 179 * 2);
   assert.equal(q.freight, 0);
-  assert.equal(q.total, 687);
-  assert.equal(q.example, true);
+  assert.equal(q.total, 797);
+  assert.equal(q.example, false);
   assert.equal(q.lines[1].option, "Pink");
+  const q2 = P.quote({ country: "AU", items: [{ id: UNPRICED, q: 1 }] }, ctx());
+  assert.equal(q2.total, 139);
+  assert.equal(q2.example, true);
 });
 
-test("production (no examples) refuses unpriced items; a real price wins", () => {
-  const q = P.quote({ country: "AU", items: [{ id: CAB7, q: 1 }] }, ctx({ allowExamples: false }));
+test("production (no examples) refuses unpriced items; a real price is charged", () => {
+  const q = P.quote({ country: "AU", items: [{ id: UNPRICED, q: 1 }] }, ctx({ allowExamples: false }));
   assert.equal(q.code, "no_price");
-  const priced = clone(products);
-  variant(priced, CAB7).prices = { AUD: 299, NZD: 349 };
-  const q2 = P.quote({ country: "AU", items: [{ id: CAB7, q: 2 }] }, ctx({ products: priced, allowExamples: false }));
+  const q2 = P.quote({ country: "AU", items: [{ id: CAB7, q: 2 }] }, ctx({ allowExamples: false }));
   assert.equal(q2.ok, true, q2.error);
-  assert.equal(q2.total, 598);
+  assert.equal(q2.total, 878);
   assert.equal(q2.example, false);
 });
 

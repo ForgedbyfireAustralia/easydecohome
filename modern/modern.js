@@ -184,8 +184,138 @@
     document.body.appendChild(bar);
   }
 
+  /* ---------- Main menu (_nav.js): department panels open on hover, click or keyboard ----------
+     Delegated on document, because the theme's sticky header is a later copy of this markup. */
+  function initNav() {
+    var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var closeTimer = null;
+    function setOpen(item, open) {
+      if (!item) return;
+      item.classList.toggle('is-open', open);
+      var b = item.querySelector(':scope > .abx-nav__link');
+      if (b) b.setAttribute('aria-expanded', String(open));
+    }
+    function closeAll(except) {
+      document.querySelectorAll('.abx-nav__item.is-open').forEach(function (it) { if (it !== except) setOpen(it, false); });
+    }
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest('.abx-nav__item--has-panel > .abx-nav__link');
+      if (btn) {
+        var item = btn.parentElement;
+        var open = !item.classList.contains('is-open');
+        closeAll(item);
+        setOpen(item, open);
+        return;
+      }
+      if (!e.target.closest('.abx-nav__panel')) closeAll();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var open = document.querySelector('.abx-nav__item.is-open');
+      if (!open) return;
+      setOpen(open, false);
+      var b = open.querySelector(':scope > .abx-nav__link');
+      if (b && open.contains(document.activeElement)) b.focus();
+    });
+    document.addEventListener('focusout', function (e) {
+      var item = e.target.closest && e.target.closest('.abx-nav__item--has-panel');
+      if (item && !item.contains(e.relatedTarget)) setOpen(item, false);
+    });
+    if (!finePointer) return;
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var item = e.target.closest('.abx-nav__item--has-panel');
+      if (!item) return;
+      clearTimeout(closeTimer);
+      closeAll(item);
+      setOpen(item, true);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var item = e.target.closest('.abx-nav__item--has-panel');
+      if (!item || item.contains(e.relatedTarget)) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () { if (!item.contains(document.activeElement)) setOpen(item, false); }, 160);
+    });
+  }
+
+  /* ---------- Homepage hero slider (_hero.js) ----------
+     The gold bar on the active range tab is the timer: when its CSS animation ends, the next
+     slide shows. Hovering or focusing the hero holds it; the button pauses it for good. No
+     autoplay when the visitor prefers reduced motion. */
+  function initHeroSlider() {
+    var root = document.querySelector('[data-ab-slider]');
+    if (!root || root.dataset.ready !== undefined) return;
+    var slides = root.querySelectorAll('.ab-lux__slide');
+    var shots = root.querySelectorAll('.ab-lux__shot');
+    var tabs = root.querySelectorAll('.ab-lux__tab');
+    var tabRow = root.querySelector('.ab-lux__tabs');
+    var pauseBtn = root.querySelector('.ab-lux__pause');
+    if (slides.length < 2) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stopped = reduce;
+    var current = 0;
+    root.dataset.ready = '';
+
+    function restartTimer() {
+      root.classList.remove('is-playing');
+      if (stopped) return;
+      void root.offsetWidth; // restart the CSS timer
+      root.classList.add('is-playing');
+    }
+    function show(i) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (s, n) { var on = n === current; s.classList.toggle('is-active', on); s.hidden = !on; });
+      shots.forEach(function (s, n) {
+        var on = n === current;
+        if (on && s.loading === 'lazy') s.loading = 'eager';
+        s.classList.toggle('is-active', on);
+      });
+      tabs.forEach(function (t, n) { var on = n === current; t.classList.toggle('is-active', on); t.setAttribute('aria-pressed', String(on)); });
+      var tab = tabs[current];
+      if (tabRow && tab && tabRow.scrollWidth > tabRow.clientWidth) {
+        tabRow.scrollTo({ left: Math.max(0, tab.offsetLeft - 16), behavior: reduce ? 'auto' : 'smooth' });
+      }
+      restartTimer();
+    }
+    function setStopped(v) {
+      stopped = v;
+      if (pauseBtn) {
+        pauseBtn.setAttribute('aria-pressed', String(v));
+        pauseBtn.setAttribute('aria-label', v ? 'Play the slideshow' : 'Pause the slideshow');
+      }
+      restartTimer();
+    }
+
+    root.addEventListener('animationend', function (e) {
+      if (e.animationName === 'ab-lux-timer' && !stopped) show(current + 1);
+    });
+    tabs.forEach(function (t, n) {
+      t.addEventListener('click', function () { show(n); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        show(n + d);
+        tabs[current].focus();
+      });
+    });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () { setStopped(!stopped); });
+    // hold while the visitor is reading or using the hero, or the tab is in the background
+    function hold(on) { root.classList.toggle('is-held', on); }
+    root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold(true); });
+    root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold(false); });
+    root.addEventListener('focusin', function () { hold(true); });
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) hold(false); });
+    document.addEventListener('visibilitychange', function () { hold(document.hidden || root.matches(':hover') || root.contains(document.activeElement)); });
+    if (pauseBtn && reduce) pauseBtn.hidden = true;
+    show(0);
+  }
+
   function run() {
     addRegionSwitch();
+    initNav();
+    initHeroSlider();
     upgradeHero();
     if (document.querySelector('.product-text product-form, .product-text .product-form')) upgradeProduct();
     addPayments();

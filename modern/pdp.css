@@ -1,0 +1,64 @@
+/* Theme product pages (_pdp.js, modern/pdp.js): read like the newer product pages.
+   Uses the site tokens from modern.css (--ab-ink, --ab-gold, --ab-radius, --ab-shadow). */
+
+/* ---------- buy box: one calm text colour, gold ticks ---------- */
+.product-text .product__subtitle { color: rgba(22, 21, 20, .72) !important; }
+.product-text .product__subtitle em { font-style: normal; font-size: 14px; }
+.product-text .product__subtitle.text-size--large { font-size: 16px !important; line-height: 1.7; color: var(--ab-ink) !important; }
+.product-text .product__title { font-size: clamp(30px, 2.6vw, 42px) !important; line-height: 1.1 !important; letter-spacing: -.015em; }
+
+/* ---------- desktop gallery: one photo, arrows, thumbnails ---------- */
+.abx-pthumbs, .abx-parrow { display: none; }
+@media (min-width: 1024px) {
+  .abx-pgal .abx-pstage { position: relative; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--ab-shadow); }
+  .abx-pgal .grid--slider { display: block !important; }
+  .abx-pgal .product-gallery-item { display: none !important; margin: 0 !important; }
+  .abx-pgal .product-gallery-item.abx-on { display: block !important; }
+  .abx-pgal .css-slider-navigation, .abx-pgal .css-slider-dot-navigation { display: none !important; }
+  .abx-pgal .abx-parrow {
+    display: grid; place-items: center; position: absolute; top: 50%; z-index: 3; transform: translateY(-50%);
+    width: 44px; height: 44px; padding: 0 0 3px; border: 0; border-radius: 50%; cursor: pointer;
+    background: rgba(255, 255, 255, .94); color: var(--ab-ink); font-size: 28px; line-height: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  }
+  .abx-pgal .abx-parrow--prev { left: 14px; }
+  .abx-pgal .abx-parrow--next { right: 14px; }
+  .abx-pgal .abx-parrow:hover { background: #fff; }
+  .abx-pgal .abx-pthumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .abx-pthumb { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 1; }
+  .abx-pthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .abx-pthumb:hover { border-color: rgba(22, 21, 20, .25); }
+  .abx-pthumb.is-active { border-color: var(--ab-ink); }
+  .abx-parrow:focus-visible, .abx-pthumb:focus-visible { outline: 2px solid var(--ab-gold-deep); outline-offset: 2px; }
+}
+
+/* ---------- details under the photos ---------- */
+.abx-pdp-more {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: start;
+  margin-top: 64px; margin-bottom: 72px;
+}
+.abx-pdp-more h2 { margin: 0 0 20px; font-size: clamp(26px, 2.4vw, 34px) !important; line-height: 1.15; }
+.abx-pdp-more__about .product__description { max-width: 68ch; font-size: 16px; line-height: 1.7; color: rgba(22, 21, 20, .8); }
+.abx-pdp-more__about .product__description h1,
+.abx-pdp-more__about .product__description h2,
+.abx-pdp-more__about .product__description h3,
+.abx-pdp-more__about .product__description h4 {
+  margin: 32px 0 10px !important; font-size: 20px !important; line-height: 1.3 !important; letter-spacing: -.005em; color: var(--ab-ink);
+}
+.abx-pdp-more__about .product__description hr { margin: 28px 0; border: 0; border-top: 1px solid rgba(22, 21, 20, .12); }
+.abx-pdp-more__about .product__description p { margin: 0 0 14px; }
+.abx-pdp-more__about .product__description ul { margin: 0 0 14px; padding-left: 20px; }
+.abx-pdp-more__about .product__description li { margin-bottom: 6px; }
+.abx-pdp-more__about .product__description img { max-width: 100%; height: auto; border-radius: var(--ab-radius); }
+
+.abx-pdp-more__faq { position: sticky; top: 24px; background: #fff; border-radius: 20px; padding: 8px 28px 16px; box-shadow: var(--ab-shadow); }
+.abx-pdp-more__faq h2 { margin: 20px 0 6px; }
+.abx-pdp-more__faq .toggle { border-bottom: 1px solid rgba(22, 21, 20, .1); }
+.abx-pdp-more__faq .toggle:last-child { border-bottom: 0; }
+.abx-pdp-more__faq .toggle__title { font-size: 16px !important; font-weight: 600; padding-top: 16px !important; padding-bottom: 16px !important; }
+.abx-pdp-more__faq .toggle__content { font-size: 15px; line-height: 1.65; color: rgba(22, 21, 20, .75); }
+
+@media (max-width: 1023px) {
+  .abx-pdp-more { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; margin-bottom: 48px; }
+  .abx-pdp-more__faq { position: static; padding: 4px 20px 10px; }
+}
