@@ -202,6 +202,8 @@
       var btn = e.target.closest('.abx-nav__item--has-panel > .abx-nav__link');
       if (btn) {
         var item = btn.parentElement;
+        // a click straight after hover opened the panel means "open", not "close it again"
+        if (item.classList.contains('is-open') && Date.now() - (+item.dataset.hoverAt || 0) < 700) return;
         var open = !item.classList.contains('is-open');
         closeAll(item);
         setOpen(item, open);
@@ -209,26 +211,75 @@
       }
       if (!e.target.closest('.abx-nav__panel')) closeAll();
     });
+    // Keyboard: Enter/Space toggle (native button); Arrow Down opens a panel and moves into it;
+    // Arrow keys move between the links in an open panel and between the top-level items;
+    // Escape closes and puts focus back on the item that opened it.
+    function panelLinks(item) { return Array.prototype.slice.call(item.querySelectorAll('.abx-nav__panel a')); }
+    function topLinks(nav) { return Array.prototype.slice.call(nav.querySelectorAll('.abx-nav__list > .abx-nav__item > .abx-nav__link')); }
     document.addEventListener('keydown', function (e) {
-      if (e.key !== 'Escape') return;
-      var open = document.querySelector('.abx-nav__item.is-open');
-      if (!open) return;
-      setOpen(open, false);
-      var b = open.querySelector(':scope > .abx-nav__link');
-      if (b && open.contains(document.activeElement)) b.focus();
+      if (e.key === 'Escape') {
+        var open = document.querySelector('.abx-nav__item.is-open');
+        if (!open) return;
+        setOpen(open, false);
+        var b = open.querySelector(':scope > .abx-nav__link');
+        if (b && open.contains(document.activeElement)) b.focus();
+        return;
+      }
+      var el = document.activeElement;
+      var nav = el && el.closest && el.closest('.abx-nav');
+      if (!nav || ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      var item = el.closest('.abx-nav__item');
+      var inPanel = !!el.closest('.abx-nav__panel');
+      if (!inPanel && el.classList.contains('abx-nav__link')) {
+        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && item.classList.contains('abx-nav__item--has-panel')) {
+          e.preventDefault();
+          closeAll(item);
+          setOpen(item, true);
+          var links = panelLinks(item);
+          if (links.length) links[e.key === 'ArrowUp' ? links.length - 1 : 0].focus();
+          return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') {
+          e.preventDefault();
+          var tops = topLinks(nav), i = tops.indexOf(el);
+          var next = e.key === 'Home' ? 0 : e.key === 'End' ? tops.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tops.length) % tops.length;
+          closeAll();
+          tops[next].focus();
+        }
+        return;
+      }
+      if (inPanel) {
+        e.preventDefault();
+        var list = panelLinks(item), j = list.indexOf(el);
+        if (e.key === 'Home') return list[0].focus();
+        if (e.key === 'End') return list[list.length - 1].focus();
+        var step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+        if (j + step < 0) { setOpen(item, false); return item.querySelector(':scope > .abx-nav__link').focus(); }
+        list[Math.min(j + step, list.length - 1)].focus();
+      }
     });
     document.addEventListener('focusout', function (e) {
       var item = e.target.closest && e.target.closest('.abx-nav__item--has-panel');
       if (item && !item.contains(e.relatedTarget)) setOpen(item, false);
     });
     if (!finePointer) return;
+    // hover opens after a short pause (so sweeping the mouse across the bar doesn't flash panels);
+    // once one panel is open, moving to the next item switches straight away
+    var openTimer = null;
     document.addEventListener('pointerover', function (e) {
       if (e.pointerType !== 'mouse') return;
       var item = e.target.closest('.abx-nav__item--has-panel');
       if (!item) return;
       clearTimeout(closeTimer);
-      closeAll(item);
-      setOpen(item, true);
+      if (item.classList.contains('is-open')) return;
+      clearTimeout(openTimer);
+      var anyOpen = !!document.querySelector('.abx-nav__item.is-open');
+      openTimer = setTimeout(function () { closeAll(item); setOpen(item, true); item.dataset.hoverAt = Date.now(); }, anyOpen ? 0 : 120);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var item = e.target.closest('.abx-nav__item--has-panel');
+      if (item && !item.contains(e.relatedTarget)) clearTimeout(openTimer);
     });
     document.addEventListener('pointerout', function (e) {
       if (e.pointerType !== 'mouse') return;

@@ -749,8 +749,8 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
           <figure class="abx-slide" data-index="5">
             <img src="../assets/extras/trifold-led-makeup-mirror/mirror-9.png" alt="Pink trifold LED makeup mirror with quilted pink back panel" width="1080" height="1080" loading="lazy">
           </figure>
-        <button type="button" class="abx-nav abx-nav--prev" data-step="-1" aria-label="Previous image">&#8249;</button>
-        <button type="button" class="abx-nav abx-nav--next" data-step="1" aria-label="Next image">&#8250;</button>
+        <button type="button" class="abx-arrow abx-arrow--prev" data-step="-1" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="abx-arrow abx-arrow--next" data-step="1" aria-label="Next image">&#8250;</button>
       </div>
       <div class="abx-thumbs">
           <button type="button" class="abx-thumb is-active" data-index="0" aria-label="Show image 1 of 6">
@@ -855,7 +855,7 @@ jdgm.loadCSS(jdgm.CDN_BASE_URL+"widget_base.css"):jdgm.loadCSS(jdgm.CDN_BASE_URL
     thumbs.forEach(function (t, n) { t.classList.toggle('is-active', n === current); t.setAttribute('aria-current', n === current); });
   }
   thumbs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.index); }); });
-  root.querySelectorAll('.abx-nav').forEach(function (b) { b.addEventListener('click', function () { show(current + +b.dataset.step); }); });
+  root.querySelectorAll('.abx-arrow').forEach(function (b) { b.addEventListener('click', function () { show(current + +b.dataset.step); }); });
   var x0 = null;
   root.querySelector('.abx-stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   root.querySelector('.abx-stage').addEventListener('touchend', function (e) {

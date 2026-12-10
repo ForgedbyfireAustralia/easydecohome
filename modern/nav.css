@@ -4,7 +4,11 @@
 
 /* ---------- desktop bar ---------- */
 .header__bottom { width: 100%; }
-.header__bottom > .abx-nav { flex: 1 1 auto; width: 100%; }
+.header__bottom > .abx-nav { flex: 1 1 auto; width: 100%; min-width: 0; }
+/* the sticky header (shown when scrolling back up) has the menu and the icons side by side */
+.sticky-header .header__bottom { gap: 40px; align-items: center; }
+.sticky-header .header__bottom > .abx-nav { width: auto; }
+.sticky-header .header__bottom > div:last-child { flex: 0 0 auto; }
 .abx-nav__list { display: flex; justify-content: space-between; align-items: stretch; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .abx-nav__item { position: relative; list-style: none; }
 .abx-nav__link {

@@ -140,8 +140,8 @@ function renderMain(p) {
   <div class="abx-layout">
     <div class="abx-gallery" data-abx-gallery>
       <div class="abx-stage">${slides}${imgs.length > 1 ? `
-        <button type="button" class="abx-nav abx-nav--prev" data-step="-1" aria-label="Previous image">&#8249;</button>
-        <button type="button" class="abx-nav abx-nav--next" data-step="1" aria-label="Next image">&#8250;</button>` : ''}
+        <button type="button" class="abx-arrow abx-arrow--prev" data-step="-1" aria-label="Previous image">&#8249;</button>
+        <button type="button" class="abx-arrow abx-arrow--next" data-step="1" aria-label="Next image">&#8250;</button>` : ''}
       </div>${imgs.length > 1 ? `
       <div class="abx-thumbs">${thumbs}
       </div>` : ''}
@@ -193,7 +193,7 @@ ${reels}
     thumbs.forEach(function (t, n) { t.classList.toggle('is-active', n === current); t.setAttribute('aria-current', n === current); });
   }
   thumbs.forEach(function (t) { t.addEventListener('click', function () { show(+t.dataset.index); }); });
-  root.querySelectorAll('.abx-nav').forEach(function (b) { b.addEventListener('click', function () { show(current + +b.dataset.step); }); });
+  root.querySelectorAll('.abx-arrow').forEach(function (b) { b.addEventListener('click', function () { show(current + +b.dataset.step); }); });
   var x0 = null;
   root.querySelector('.abx-stage').addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   root.querySelector('.abx-stage').addEventListener('touchend', function (e) {

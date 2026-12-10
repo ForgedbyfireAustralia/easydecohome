@@ -13,14 +13,14 @@
 .abx-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .35s ease; }
 .abx-slide.is-active { opacity: 1; }
 .abx-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.abx-nav {
+.abx-arrow {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
   background: rgba(255, 255, 255, .92); color: var(--ab-ink); font-size: 26px; line-height: 1;
   box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
 }
-.abx-nav--prev { left: 14px; }
-.abx-nav--next { right: 14px; }
+.abx-arrow--prev { left: 14px; }
+.abx-arrow--next { right: 14px; }
 .abx-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
 .abx-thumb { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: #fff; cursor: pointer; aspect-ratio: 1; }
 .abx-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -180,7 +180,7 @@
   .abx-product { padding-top: 12px; }
   .abx-features { grid-template-columns: 1fr; }
   .abx-thumbs { gap: 6px; }
-  .abx-nav { width: 38px; height: 38px; font-size: 22px; }
+  .abx-arrow { width: 38px; height: 38px; font-size: 22px; }
   .abx-specs th, .abx-specs td { padding: 12px 14px; }
   .abx-specs th { width: 40%; }
 }
