@@ -238,3 +238,6 @@ button[name="add"].button[disabled] .button__text, button[name="add"].button.dis
 .abx-filter-empty button { background: none; border: 0; padding: 0; font: inherit; color: var(--ab-ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .abx-filter-empty button:focus-visible { outline: 2px solid var(--ab-gold-deep); outline-offset: 3px; }
 #main-collection-product-grid > [hidden] { display: none !important; }
+
+/* the "Powered by Netlify" badge Netlify adds to every page */
+#nl-badge-frame { display: none !important; }
