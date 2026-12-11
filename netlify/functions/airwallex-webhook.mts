@@ -71,7 +71,7 @@ export default async (req: Request) => {
       return reply(500, "email failed, retry");
     }
     if (order.emails.customer === "skipped" || order.emails.factory === "skipped") {
-      console.warn(`airwallex-webhook: ${order.id} paid but email not configured (RESEND_API_KEY / ORDER_FROM_EMAIL / ORDER_EMAIL)`);
+      console.warn(`airwallex-webhook: ${order.id} paid but email not configured (SMTP_PASSWORD or RESEND_API_KEY / ORDER_FROM_EMAIL / ORDER_EMAIL)`);
     }
   } else if (order.status === "review") {
     console.error(`airwallex-webhook: ${order.id} needs review: ${order.reviewReason}`);

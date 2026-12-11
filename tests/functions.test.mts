@@ -7,6 +7,7 @@ import createPayment from "../netlify/functions/create-payment.mts";
 import webhook from "../netlify/functions/airwallex-webhook.mts";
 import { resetTokenCache } from "../netlify/lib/airwallex.mts";
 import { useStores, type KV } from "../netlify/lib/orders.mts";
+import { setSmtpTransportFactory } from "../netlify/lib/email.mts";
 
 const AWX = "https://awx.test";
 const SECRET = "whsec_test_only";
@@ -203,6 +204,41 @@ test("without email settings the order is still marked paid", async () => {
   const o = orderStore().get(orderId);
   assert.equal(o.status, "paid");
   assert.deepEqual(o.emails, { customer: "skipped", factory: "skipped" });
+});
+
+test("with SMTP_PASSWORD set, emails go through Zoho SMTP (not Resend) from the ORDER_FROM_EMAIL mailbox", async () => {
+  const smtp: { opts: any; mail: any }[] = [];
+  setSmtpTransportFactory((opts) => ({ sendMail: async (mail) => { smtp.push({ opts, mail }); return {}; } }));
+  process.env.SMTP_PASSWORD = "app-pass";
+  process.env.ORDER_FROM_EMAIL = "Easy Deco Home <sales@easydecohome.com.au>";
+  try {
+    const { orderId, amount } = await paidOrder();
+    const raw = succeeded(orderId, amount);
+    assert.equal((await post(webhook, raw, sign(raw))).status, 200);
+    assert.deepEqual(orderStore().get(orderId).emails, { customer: "sent", factory: "sent" });
+    assert.equal(emails().length, 0);
+    assert.equal(smtp.length, 2);
+    assert.equal(smtp[0].opts.host, "smtp.zoho.com.au");
+    assert.equal(smtp[0].opts.port, 465);
+    assert.equal(smtp[0].opts.secure, true);
+    assert.deepEqual(smtp[0].opts.auth, { user: "sales@easydecohome.com.au", pass: "app-pass" });
+    assert.equal(smtp[0].mail.from, "Easy Deco Home <sales@easydecohome.com.au>");
+    assert.equal(smtp[0].mail.to, "sam@example.com");
+    assert.equal(smtp[1].mail.to, "supplier@example.com");
+
+    // a rejected login returns 500 (Airwallex retries) and the error does not carry the server's reply
+    setSmtpTransportFactory(() => ({ sendMail: async () => { throw Object.assign(new Error("535 Authentication Failed user=sales pass=app-pass"), { responseCode: 535 }); } }));
+    const b = await paidOrder();
+    const raw2 = succeeded(b.orderId, b.amount, "evt_smtp_fail");
+    const errors: string[] = [];
+    const orig = console.error;
+    console.error = (...a: unknown[]) => { errors.push(a.join(" ")); };
+    try { assert.equal((await post(webhook, raw2, sign(raw2))).status, 500); } finally { console.error = orig; }
+    assert.ok(errors.some((e) => e.includes("SMTP 535")));
+    assert.ok(!errors.some((e) => e.includes("app-pass")));
+  } finally {
+    delete process.env.SMTP_PASSWORD;
+  }
 });
 
 test("webhook ignores other event types and unknown orders", async () => {

@@ -27,7 +27,7 @@ The store has its own cart and an Airwallex checkout, built the same way as easy
    - Turn on Cards, Apple Pay and Google Pay. Apple Pay also needs its domain file in `.well-known/`.
 7. **Environment variables:** see `.env.example`:
    - Airwallex: `AIRWALLEX_ENV`, `AIRWALLEX_CLIENT_ID`, `AIRWALLEX_API_KEY`, `AIRWALLEX_WEBHOOK_SECRET`
-   - Emails: `RESEND_API_KEY`, `ORDER_FROM_EMAIL`, `ORDER_EMAIL`
+   - Emails: `ORDER_FROM_EMAIL`, `ORDER_EMAIL`, plus either `SMTP_PASSWORD` (Zoho app-specific password for the ORDER_FROM_EMAIL mailbox; optional `SMTP_HOST`/`SMTP_PORT`/`SMTP_USER`) or `RESEND_API_KEY`
    - Never put keys in files.
 
 ## Commands

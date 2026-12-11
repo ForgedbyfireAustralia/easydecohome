@@ -1,13 +1,27 @@
-// Order emails, sent through Resend's HTTP API (https://resend.com/docs/api-reference/emails/send-email).
-// Needs RESEND_API_KEY, ORDER_FROM_EMAIL (a sender on a domain verified in Resend) and ORDER_EMAIL
-// (where the supplier receives orders). If they aren't set, sending is skipped and the order is
-// still marked paid. Ported from Easy Deco Home.
+// Order emails. Sent through SMTP when SMTP_PASSWORD is set (Zoho Mail by default), otherwise through
+// Resend's HTTP API when RESEND_API_KEY is set. Also needs ORDER_FROM_EMAIL (the sender, e.g.
+// "Easy Deco Home <sales@easydecohome.com.au>") and ORDER_EMAIL (where the supplier receives orders).
+// SMTP settings: SMTP_HOST (default smtp.zoho.com.au), SMTP_PORT (default 465, SSL), SMTP_USER
+// (default: the ORDER_FROM_EMAIL address), SMTP_PASSWORD (a Zoho app-specific password; a secret).
+// If nothing is set, sending is skipped and the order is still marked paid. Ported from Easy Deco Home.
+import nodemailer from "nodemailer";
 import { BRAND, DOMAIN, SELLER, env } from "./env.mts";
 import type { Order } from "./orders.mts";
 
 export function emailConfigured(): boolean {
-  return !!(env("RESEND_API_KEY") && env("ORDER_FROM_EMAIL"));
+  return !!((env("SMTP_PASSWORD") || env("RESEND_API_KEY")) && env("ORDER_FROM_EMAIL"));
 }
+
+/** The bare address inside "Name <addr@x>" (or the string itself). */
+export function addressOf(from: string): string {
+  const m = /<([^>]+)>/.exec(from);
+  return (m ? m[1] : from).trim();
+}
+
+type Transport = { sendMail(m: Record<string, unknown>): Promise<unknown> };
+let makeTransport = (opts: Record<string, unknown>): Transport => nodemailer.createTransport(opts as any);
+/** Tests only: replace the SMTP transport. */
+export function setSmtpTransportFactory(f: (opts: Record<string, unknown>) => Transport) { makeTransport = f; }
 
 const esc = (s: unknown) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -78,6 +92,25 @@ export function factoryEmail(o: Order, to: string) {
 }
 
 export async function send(msg: { to: string; subject: string; text: string; html: string }): Promise<void> {
+  const from = env("ORDER_FROM_EMAIL")!;
+  if (env("SMTP_PASSWORD")) {
+    const port = Number(env("SMTP_PORT") || 465);
+    const transport = makeTransport({
+      host: env("SMTP_HOST") || "smtp.zoho.com.au",
+      port,
+      secure: port === 465,
+      auth: { user: env("SMTP_USER") || addressOf(from), pass: env("SMTP_PASSWORD") },
+      connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000,
+    });
+    try {
+      await transport.sendMail({ from, to: msg.to, subject: msg.subject, text: msg.text, html: msg.html });
+    } catch (e) {
+      // never pass the raw error on: it can echo the SMTP conversation
+      const code = (e as { responseCode?: number; code?: string })?.responseCode ?? (e as { code?: string })?.code ?? "unknown";
+      throw new Error(`Email send failed (SMTP ${code})`);
+    }
+    return;
+  }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env("RESEND_API_KEY")}`, "Content-Type": "application/json" },
