@@ -28,3 +28,9 @@
   for = "/checkout.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Apple Pay domain verification (Airwallex): Apple expects application/octet-stream
+[[headers]]
+  for = "/.well-known/apple-developer-merchantid-domain-association"
+  [headers.values]
+    Content-Type = "application/octet-stream"
