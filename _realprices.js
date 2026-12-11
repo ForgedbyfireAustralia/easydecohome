@@ -66,6 +66,11 @@ const UNIT = new RegExp([
   `((?:On Sale from )?(?:From )?)<span class="ab-price" data-aud="([^"]*)" data-nzd="[^"]*">[^<]*</span>`,
 ].map((s) => `(?:${s})`).join('|'), 'g');
 
+// variant id -> real A$ price, for the quick-buy buttons on product cards
+const VARIANT = new Map();
+for (const p of CAT.products) for (const v of p.variants) if (typeof (v.prices || {}).AUD === 'number') VARIANT.set(String(v.id), v.prices.AUD);
+const QUICK_BUY = new RegExp(`(name="id" value="(\\d+)">(?:(?!name="id")[\\s\\S]){0,1500}?Add to cart<span class="element--hide-on-small"> - )${PRICE_SPAN}`, 'g');
+
 let changedFiles = 0, swaps = 0, drops = 0;
 for (const file of pages(ROOT)) {
   const html = fs.readFileSync(file, 'utf8');
@@ -96,6 +101,13 @@ for (const file of pages(ROOT)) {
     if (!info.known.has(num(aud))) return m; // not one of this product's prices: leave it
     const n = isOwn ? info.first : info.min;
     const next = (!isOwn && info.varies ? 'From ' : '') + span(n);
+    if (next !== m) swaps++;
+    return next;
+  }).replace(QUICK_BUY, (m, head, id) => {
+    // a card's quick "Add to cart - A$…" button: the price of the option it adds
+    const n = VARIANT.get(id);
+    if (typeof n !== 'number') return m;
+    const next = head + span(n);
     if (next !== m) swaps++;
     return next;
   });
