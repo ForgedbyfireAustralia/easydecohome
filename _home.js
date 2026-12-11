@@ -23,14 +23,14 @@ const CATEGORIES = [
   { label: 'Shoe cabinets', note: 'Up to 40 pairs behind clear doors', href: 'collections/foldable-shoe-cabinets.html', products: ['6-tier-shoe-cabinet-small-spaces', '8-tier-shoe-cabinet-small-spaces', '10-tier-shoe-cabinet-small-spaces'], image: '8-tier-shoe-cabinet-small-spaces' },
   { label: 'Shoe boxes', note: 'Stackable, with magnetic doors', href: 'collections/foldable-shoe-box.html', products: ['foldable-shoe-organizer-6-10-tiers', 'double-row-shoe-box-4-10-layers', 'foldable-clear-shoe-box-4-10-tiers', 'foldable-brown-shoe-box-6-10-tiers'], image: 'foldable-clear-shoe-box-4-10-tiers' },
   { label: 'Wardrobes', note: 'Hanging rods and 15 cubes', href: 'collections/modular-wardrobes.html', products: ['foldable-wardrobe-with-hangers'], image: 'foldable-wardrobe-with-hangers' },
-  { label: 'Vacuum storage', note: 'Shrink bulky bedding and coats', href: 'collections/antbox-folding-compression-storage-box.html', products: ['folding-vacuum-compression-storage-box-clothes-bedding-organizer'], image: 'folding-vacuum-compression-storage-box-clothes-bedding-organizer' },
+  { label: 'Vacuum storage', note: 'Shrink bulky bedding and coats', href: 'collections/vacuum-compression-storage-box.html', products: ['folding-vacuum-compression-storage-box-clothes-bedding-organizer'], image: 'folding-vacuum-compression-storage-box-clothes-bedding-organizer' },
   { label: 'Sneaker displays', note: 'LED-lit and stackable', href: 'collections/led-smart-shoe-display-boxes.html', products: ['led-sneaker-display-case-1-pack', 'led-sneaker-display-case-4-pack'], image: 'led-sneaker-display-case-4-pack' },
   { label: 'Beauty', note: 'Trifold LED makeup mirror', href: 'products/trifold-led-makeup-mirror.html', products: ['trifold-led-makeup-mirror'], image: 'trifold-led-makeup-mirror' },
 ];
 const NAV = [
   ['Shoe storage', 'collections/foldable-shoe-cabinets.html'],
   ['Wardrobes', 'collections/modular-wardrobes.html'],
-  ['Vacuum storage', 'collections/antbox-folding-compression-storage-box.html'],
+  ['Vacuum storage', 'collections/vacuum-compression-storage-box.html'],
   ['Sneaker displays', 'collections/led-smart-shoe-display-boxes.html'],
   ['Deals', 'collections/deals.html'],
 ];

@@ -45,7 +45,7 @@ const wasPrice = (p) => (!hasReal(p) && typeof p.compareAt === 'number' && typeo
 const firstIndex = (p) => (hasReal(p) ? Math.max(0, p.variants.findIndex((v) => realOf(p, v) != null)) : 0);
 const unitHtml = (p, i) => (hasReal(p) ? audSpan(realOf(p, p.variants[i])) : usd(p.price));
 const STORE_EMAIL = (() => {
-  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'debrand.json'), 'utf8')).email || 'hello@easydecohome.com.au'; } catch (e) { return 'hello@easydecohome.com.au'; }
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'debrand.json'), 'utf8')).email || 'sales@easydecohome.com.au'; } catch (e) { return 'sales@easydecohome.com.au'; }
 })();
 const enquireHref = (p) => `mailto:${STORE_EMAIL}?subject=${encodeURIComponent('Enquiry: ' + p.title)}`;
 const SOON = 'Price coming soon';

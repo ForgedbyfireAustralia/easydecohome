@@ -192,6 +192,7 @@
     function setOpen(item, open) {
       if (!item) return;
       item.classList.toggle('is-open', open);
+      if (!open) delete item.dataset.hoverOpen;
       var b = item.querySelector(':scope > .abx-nav__link');
       if (b) b.setAttribute('aria-expanded', String(open));
     }
@@ -202,8 +203,9 @@
       var btn = e.target.closest('.abx-nav__item--has-panel > .abx-nav__link');
       if (btn) {
         var item = btn.parentElement;
-        // a click straight after hover opened the panel means "open", not "close it again"
-        if (item.classList.contains('is-open') && Date.now() - (+item.dataset.hoverAt || 0) < 700) return;
+        // the mouse opened this panel and is still on it: a click means "open", never "close it
+        // again" (mouse users close it by moving away; touch and keyboard clicks still toggle)
+        if (item.classList.contains('is-open') && item.dataset.hoverOpen === '1' && e.detail > 0) return;
         var open = !item.classList.contains('is-open');
         closeAll(item);
         setOpen(item, open);
@@ -274,19 +276,20 @@
       if (item.classList.contains('is-open')) return;
       clearTimeout(openTimer);
       var anyOpen = !!document.querySelector('.abx-nav__item.is-open');
-      openTimer = setTimeout(function () { closeAll(item); setOpen(item, true); item.dataset.hoverAt = Date.now(); }, anyOpen ? 0 : 120);
+      openTimer = setTimeout(function () { closeAll(item); setOpen(item, true); item.dataset.hoverOpen = '1'; }, anyOpen ? 0 : 120);
     });
     document.addEventListener('pointerout', function (e) {
       if (e.pointerType !== 'mouse') return;
       var item = e.target.closest('.abx-nav__item--has-panel');
-      if (item && !item.contains(e.relatedTarget)) clearTimeout(openTimer);
+      if (item && !item.contains(e.relatedTarget)) { clearTimeout(openTimer); delete item.dataset.hoverOpen; }
     });
     document.addEventListener('pointerout', function (e) {
       if (e.pointerType !== 'mouse') return;
       var item = e.target.closest('.abx-nav__item--has-panel');
       if (!item || item.contains(e.relatedTarget)) return;
       clearTimeout(closeTimer);
-      closeTimer = setTimeout(function () { if (!item.contains(document.activeElement)) setOpen(item, false); }, 160);
+      // stay open only for a keyboard user working inside it (a mouse click also leaves focus here)
+      closeTimer = setTimeout(function () { if (!item.querySelector(':focus-visible')) setOpen(item, false); }, 160);
     });
   }
 
@@ -363,8 +366,92 @@
     show(0);
   }
 
+  /* Collection filters and sort. The theme asks the (Shopify) server for a filtered grid, which a
+     static site can't answer, so the same page came back unfiltered. Here the theme's form, URL
+     and slider keep working and the cards already on the page are filtered and ordered instead.
+     Starting values (A$ range, in-stock counts, sort options) come from _scrub.js. */
+  function initFilters() {
+    var grid = document.getElementById('main-collection-product-grid');
+    if (!grid || !window.customElements) return;
+    // the theme's class (window.FacetFiltersForm is the <form id="FacetFiltersForm"> itself)
+    var F = customElements.get('facet-filters-form');
+    if (!F) { customElements.whenDefined('facet-filters-form').then(initFilters); return; }
+    if (typeof F.renderPage !== 'function' || grid.dataset.abxFilters) return;
+    grid.dataset.abxFilters = '1';
+    var num = function (t) { return Number(String(t).replace(/[^\d.]/g, '')); };
+    var cards = Array.prototype.map.call(grid.children, function (el, i) {
+      var prices = Array.prototype.map.call(el.querySelectorAll('.ab-price'), function (p) { return num(p.dataset.aud || p.textContent); })
+        .filter(function (n) { return n > 0; });
+      var title = el.querySelector('.product-item__title, .card__title, a[href*="products/"]');
+      return {
+        el: el, i: i,
+        name: (title ? title.textContent : el.textContent).replace(/\s+/g, ' ').trim().toLowerCase(),
+        min: prices.length ? Math.min.apply(null, prices) : 0,
+        max: prices.length ? Math.max.apply(null, prices) : 0,
+        sold: /sold out/i.test(el.textContent)
+      };
+    });
+    var countEl = document.getElementById('CollectionProductCount');
+    var empty = document.createElement('p');
+    empty.className = 'abx-filter-empty';
+    empty.setAttribute('role', 'status');
+    empty.hidden = true;
+    empty.innerHTML = 'No products match these filters. <button type="button" class="link">Clear filters</button>';
+    grid.parentNode.insertBefore(empty, grid.nextSibling);
+    empty.querySelector('button').addEventListener('click', function () {
+      document.querySelectorAll('.facets__form').forEach(function (f) {
+        f.querySelectorAll('input[type=checkbox]').forEach(function (c) { c.checked = false; });
+        f.querySelectorAll('price-range input').forEach(function (n) { n.value = ''; });
+      });
+      F.renderPage('', null, true);
+    });
+
+    function apply(params) {
+      var q = new URLSearchParams(params || '');
+      var avail = q.getAll('filter.v.availability');
+      var lo = q.get('filter.v.price.gte'), hi = q.get('filter.v.price.lte');
+      lo = lo === null || lo === '' ? -Infinity : num(lo);
+      hi = hi === null || hi === '' ? Infinity : num(hi);
+      var sort = q.get('sort_by') || 'manual';
+      var shown = cards.filter(function (c) {
+        if (avail.length && avail.indexOf(c.sold ? '0' : '1') < 0) return false;
+        return c.max >= lo && c.min <= hi;
+      });
+      var order = cards.slice();
+      var by = {
+        'title-ascending': function (a, b) { return a.name.localeCompare(b.name, 'en', { numeric: true }); },
+        'title-descending': function (a, b) { return b.name.localeCompare(a.name, 'en', { numeric: true }); },
+        'price-ascending': function (a, b) { return a.min - b.min || a.i - b.i; },
+        'price-descending': function (a, b) { return b.min - a.min || a.i - b.i; }
+      }[sort];
+      order.sort(by || function (a, b) { return a.i - b.i; });
+      order.forEach(function (c) { c.el.hidden = shown.indexOf(c) < 0; grid.appendChild(c.el); });
+      grid.classList.remove(F._prefix + 'loading', 'loading');
+      if (countEl) countEl.textContent = 'Showing ' + shown.length + (shown.length === 1 ? ' product' : ' products');
+      empty.hidden = shown.length > 0;
+      // the sort menus show the same order (desktop and phone forms)
+      document.querySelectorAll('select[name="sort_by"]').forEach(function (s) { if (s.value !== sort) s.value = sort; });
+    }
+
+    F.renderPage = function (searchParams, event, updateURLHash) {
+      F.searchParamsPrev = searchParams;
+      apply(searchParams);
+      if (updateURLHash !== false) F.updateURLHash(searchParams);
+    };
+    // a link or refresh with filters in the address
+    if (location.search) {
+      var q0 = new URLSearchParams(location.search);
+      document.querySelectorAll('.facets__form').forEach(function (f) {
+        f.querySelectorAll('input[name="filter.v.availability"]').forEach(function (c) { c.checked = q0.getAll(c.name).indexOf(c.value) >= 0; });
+        f.querySelectorAll('price-range input').forEach(function (n) { if (q0.has(n.name)) n.value = q0.get(n.name); });
+      });
+      apply(location.search.slice(1));
+    }
+  }
+
   function run() {
     addRegionSwitch();
+    initFilters();
     initNav();
     initHeroSlider();
     upgradeHero();

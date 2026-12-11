@@ -65,7 +65,7 @@ const SLIDES = [
     tab: 'Vacuum storage',
     title: 'Pack away bedding and winter clothes',
     lead: 'Folding vacuum storage boxes that squeeze bulky bedding down and stack neatly away.',
-    cta: ['Shop vacuum storage', 'collections/antbox-folding-compression-storage-box.html'],
+    cta: ['Shop vacuum storage', 'collections/vacuum-compression-storage-box.html'],
     img: series('antbox-vacuum-compression-storage-boxes-clothes-bedding'),
     imgAlt: 'White folding vacuum storage boxes stacked against a wall',
     pos: '62% 50%',

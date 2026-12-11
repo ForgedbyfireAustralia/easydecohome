@@ -13,7 +13,7 @@
       "label": "Wardrobes & clothes",
       "children": [
         { "label": "Wardrobes", "href": "collections/modular-wardrobes.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox_modular_wardrobe_series__0f2623d3.jpg" },
-        { "label": "Vacuum storage", "href": "collections/antbox-folding-compression-storage-box.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox-vacuum-compression-storage-boxes-clothes-bedding__0f2623d3.jpg" }
+        { "label": "Vacuum storage", "href": "collections/vacuum-compression-storage-box.html", "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox-vacuum-compression-storage-boxes-clothes-bedding__0f2623d3.jpg" }
       ]
     },
     { "label": "Beauty", "href": "products/trifold-led-makeup-mirror.html" },

@@ -13,6 +13,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { sourceJsonText } = require('./_productsource.js');
 
 const ROOT = __dirname;
 const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'products.json'), 'utf8'));
@@ -34,10 +35,10 @@ for (const p of CAT.products) {
 const HANDLE = new Map();
 for (const f of fs.readdirSync(path.join(ROOT, 'products')).filter((x) => x.endsWith('.html'))) {
   const h = fs.readFileSync(path.join(ROOT, 'products', f), 'utf8');
-  const s = h.indexOf('<script type="application/ld+json">{"@context":"http:');
+  const src = sourceJsonText(path.join(ROOT, 'products', f), h); // _productsource.js
   let handle = f.replace(/\.html$/, '');
-  if (s >= 0) {
-    const m = h.slice(s, h.indexOf('</script>', s)).match(/"@id":"\\?\/products\\?\/([\w-]+)/);
+  if (src) {
+    const m = src.match(/"@id":"\\?\/products\\?\/([\w-]+)/);
     if (m) handle = m[1];
   }
   HANDLE.set(f.replace(/\.html$/, ''), handle);

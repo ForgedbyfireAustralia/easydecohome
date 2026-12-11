@@ -19,6 +19,112 @@
   status = 404
   force = true
 
+# build inputs and notes at the top level (the pages only fetch data/*.json), and two old-store
+# product addresses that showed another product
+[[redirects]]
+  from = "/debrand.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/homepage.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/locale.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/nav.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/ourimages.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/policies.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/prices.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/serve.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/CHECKOUT.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/extras/*"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/products/modular-wardrobe-15-grids-9-doors"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/products/modular-wardrobe-15-grids-9-doors.html"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/products/shoe-cabinet-lids-7-8-tiers"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/products/shoe-cabinet-lids-7-8-tiers.html"
+  to = "/404.html"
+  status = 404
+  force = true
+# the old store's own brand page ("Official U.S. Store"), not linked from the site
+[[redirects]]
+  from = "/pages/antbox-official"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/pages/antbox-official.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# the vacuum-storage collection was renamed
+[[redirects]]
+  from = "/collections/antbox-folding-compression-storage-box"
+  to = "/collections/vacuum-compression-storage-box"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/collections/antbox-folding-compression-storage-box.html"
+  to = "/collections/vacuum-compression-storage-box"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

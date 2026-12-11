@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { sourceJsonText } = require('./_productsource.js');
 
 const ROOT = __dirname;
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'locale.json'), 'utf8'));
@@ -31,9 +32,9 @@ const cleanOption = (s) => s.replace(/[\p{Extended_Pictographic}️‍]/gu, '').
 
 function productFromPage(file) {
   const h = fs.readFileSync(file, 'utf8');
-  const s = h.indexOf('<script type="application/ld+json">{"@context":"http:');
-  if (s < 0) return null;
-  const j = JSON.parse(h.slice(h.indexOf('>', s) + 1, h.indexOf('</script>', s)));
+  const src = sourceJsonText(file, h); // the old store's product data (_productsource.js)
+  if (!src) return null;
+  const j = JSON.parse(src);
   const handle = String(j['@id'] || '').replace(/^\/products\//, '').replace(/#.*$/, '');
   const t = (h.match(/<h1[^>]*class="[^"]*product__title[^"]*"[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || j.name;
   const title = decode(t.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).split(' | ')[0].replace(new RegExp(`\\s+[–-]\\s+${D.storeName}$`), '');

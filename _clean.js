@@ -92,3 +92,7 @@ require('./_realprices.js');
 // last: the store's own policy pages and footer policy links (policies.json), so no earlier
 // step rewrites the policy text
 require('./_policies.js');
+
+// and finally: old-store traces in page data, comments and descriptions, canonical links, and the
+// collection filters' starting values (_scrub.js)
+require('./_scrub.js');
