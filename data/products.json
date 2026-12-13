@@ -689,6 +689,27 @@
       ]
     },
     {
+      "handle": "tote-bag",
+      "title": "Tote Bag",
+      "image": "assets/extras/tote-bag/tote-bag-placeholder.jpg",
+      "variants": [
+        {
+          "id": "tote-bag:standard",
+          "title": "Standard",
+          "match": "Standard",
+          "available": true,
+          "prices": {
+            "AUD": 29,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        }
+      ]
+    },
+    {
       "handle": "trifold-led-makeup-mirror",
       "title": "Trifold LED Makeup Mirror",
       "image": "assets/extras/trifold-led-makeup-mirror/mirror-1.png",

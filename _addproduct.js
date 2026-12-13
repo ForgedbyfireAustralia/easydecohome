@@ -156,21 +156,21 @@ function renderMain(p) {
           ${priceHtml}
         </div>
       </div>
-      <ul class="abx-highlights">${highlights}</ul>${p.featurePage ? `
+      ${highlights ? `<ul class="abx-highlights">${highlights}</ul>` : ''}${p.featurePage ? `
       <a class="abx-featlink" href="../pages/${esc(p.featurePage.slug)}.html">See how it works, from box to backyard <span aria-hidden="true">&rarr;</span></a>` : ''}
 ${options}
       ${formHtml}
       <p class="abx-note" role="status" data-abx-status hidden></p>
     </div>
   </div>
-${reels}
-  <section class="abx-details" aria-labelledby="abx-features-title">
+${reels}${features || specs ? `
+  <section class="abx-details"${features ? ' aria-labelledby="abx-features-title"' : ''}>${features ? `
     <h2 id="abx-features-title">Why you'll love it</h2>
     <div class="abx-features">${features}
-    </div>
+    </div>` : ''}${specs ? `
     <h2>Specifications</h2>
-    <table class="abx-specs"><tbody>${specs}</tbody></table>
-  </section>
+    <table class="abx-specs"><tbody>${specs}</tbody></table>` : ''}
+  </section>` : ''}
 </div>
 
 <div class="abx-sticky" data-abx-sticky aria-hidden="true">
@@ -224,7 +224,9 @@ ${reels}
   var status = document.querySelector('[data-abx-status]');
   document.querySelectorAll('[data-abx-add]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var color = document.querySelector('.abx-swatch input:checked').value;
+      // a product with one option has no picker: use that option
+      var opt = document.querySelector('.abx-swatch input:checked');
+      var color = opt ? opt.value : ${JSON.stringify(p.variants[0].name).replace(/</g, '\\u003c')};
       var n = +qty.value || 1;
       if (window.ABCart) { window.ABCart.add('${p.handle}:' + color.toLowerCase(), n); return; }
       status.hidden = false;

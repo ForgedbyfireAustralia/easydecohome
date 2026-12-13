@@ -1,0 +1,19 @@
+{
+  "handle": "tote-bag",
+  "title": "Tote Bag",
+  "seoTitle": "Tote Bag | Easy Deco Home",
+  "seoDescription": "Tote bag from Easy Deco Home, A$29.",
+  "source": "Added at the owner's request, 11 Dec 2026: name and price only; photos and details to come",
+  "price": null,
+  "tagline": "A tote bag for everyday carrying.",
+  "optionName": "Style",
+  "variants": [
+    { "name": "Standard", "image": 0 }
+  ],
+  "images": [
+    { "file": "tote-bag-placeholder.jpg", "alt": "Tote bag: photo coming soon" }
+  ],
+  "highlights": [],
+  "features": [],
+  "specs": []
+}
