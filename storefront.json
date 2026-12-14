@@ -1,0 +1,35 @@
+{
+  "_readme": "Owner decisions about what the store sells (14 Dec 2026). _storefront.js applies them on every build, before the checkout catalogue is made: removed products lose their page, cards and catalogue entry (netlify.toml redirects their old addresses); card-only products (no page, not for sale) lose their cards; removed options disappear from pickers and the catalogue; added options appear in the pickers (page and cards) and the catalogue, priced in prices.json as \"<handle>:<option in lower case>\". Rebuild with: node _clean.js",
+  "removeProducts": [
+    "double-row-shoe-box-4-10-layers",
+    "foldable-shoe-organizer-6-10-tiers",
+    "foldable-brown-shoe-box-6-10-tiers"
+  ],
+  "removeCards": [
+    "4-tier-shoe-cabinet-small-spaces",
+    "4-10-tier-shoe-cabinet-small-spaces",
+    "6-8-10-tier-shoe-cabinet-for-small-spaces-green-gray",
+    "pink-blue-shoe-cabinet",
+    "red-black-shoe-cabinet",
+    "boots-bags-storage-cabinet-3-5-tiers",
+    "trendy-boots-bags-cabinet-3-5-tiers",
+    "x-large-foldable-shoe-cabinet-4-10-tiers",
+    "modular-cube-wardrobe-15-cubes"
+  ],
+  "removeCollections": [
+    "trendy-double-column-boots-bags-cabinet"
+  ],
+  "options": {
+    "folding-vacuum-compression-storage-box-clothes-bedding-organizer": {
+      "remove": ["Black"]
+    },
+    "10-tier-shoe-cabinet-small-spaces": {
+      "label": { "from": "Tier Count", "to": "Layer Count" },
+      "rename": {
+        "9 Tiers (With Boot Storage)": "9 Layers (With Boot Storage)",
+        "10 Tiers (All Regular Shoes)": "10 Layers (All Regular Shoes)"
+      },
+      "addBefore": ["4 Layers", "5 Layers", "6 Layers", "7 Layers", "8 Layers"]
+    }
+  }
+}

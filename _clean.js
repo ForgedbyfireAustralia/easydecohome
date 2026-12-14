@@ -68,6 +68,9 @@ require('./_debrand.js');
 // and localise for Australia, with the New Zealand page and AU/NZ switch (locale.json)
 require('./_localise.js');
 
+// what the store sells: removed products, cards and options; added options (storefront.json)
+require('./_storefront.js').run();
+
 // and the store's own cart + Airwallex checkout (data/products.json, cart.html, checkout.html)
 require('./_checkout.js');
 

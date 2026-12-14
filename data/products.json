@@ -8,9 +8,79 @@
       "image": "assets/www.antboxstorage.com/cdn/shop/files/antbox-9-tier-brown-shoe-cabinet-boot-storage-main__82a2fbd1.jpg",
       "variants": [
         {
+          "id": "10-tier-shoe-cabinet-small-spaces:4 layers",
+          "title": "4 Layers",
+          "match": "4 Layers",
+          "available": true,
+          "prices": {
+            "AUD": 299,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        },
+        {
+          "id": "10-tier-shoe-cabinet-small-spaces:5 layers",
+          "title": "5 Layers",
+          "match": "5 Layers",
+          "available": true,
+          "prices": {
+            "AUD": 369,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        },
+        {
+          "id": "10-tier-shoe-cabinet-small-spaces:6 layers",
+          "title": "6 Layers",
+          "match": "6 Layers",
+          "available": true,
+          "prices": {
+            "AUD": 369,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        },
+        {
+          "id": "10-tier-shoe-cabinet-small-spaces:7 layers",
+          "title": "7 Layers",
+          "match": "7 Layers",
+          "available": true,
+          "prices": {
+            "AUD": 439,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        },
+        {
+          "id": "10-tier-shoe-cabinet-small-spaces:8 layers",
+          "title": "8 Layers",
+          "match": "8 Layers",
+          "available": true,
+          "prices": {
+            "AUD": 439,
+            "NZD": null
+          },
+          "example_prices": {
+            "AUD": null,
+            "NZD": null
+          }
+        },
+        {
           "id": "45151299928203",
-          "title": "9 Tiers (With Boot Storage)",
-          "match": "9 Tiers (With Boot Storage)",
+          "title": "9 Layers (With Boot Storage)",
+          "match": "9 Layers (With Boot Storage)",
           "available": true,
           "prices": {
             "AUD": 499,
@@ -23,8 +93,8 @@
         },
         {
           "id": "45151299960971",
-          "title": "10 Tiers (All Regular Shoes)",
-          "match": "10 Tiers (All Regular Shoes)",
+          "title": "10 Layers (All Regular Shoes)",
+          "match": "10 Layers (All Regular Shoes)",
           "available": true,
           "prices": {
             "AUD": 499,
@@ -108,118 +178,6 @@
       ]
     },
     {
-      "handle": "double-row-shoe-box-4-10-layers",
-      "title": "Double Row Foldable Shoe Storage Box 4-10 Layers",
-      "image": "assets/www.antboxstorage.com/cdn/shop/files/double-row-foldable-shoe-storage-box-4-10-layers-shoe-box-antbox-storage-3003358__82a2fbd1.jpg",
-      "variants": [
-        {
-          "id": "45313861746827",
-          "title": "4 Tiers",
-          "match": "4 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 139,
-            "NZD": 169
-          }
-        },
-        {
-          "id": "45313861779595",
-          "title": "6 Tiers",
-          "match": "6 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 169,
-            "NZD": 199
-          }
-        },
-        {
-          "id": "45313861812363",
-          "title": "8 Tiers",
-          "match": "8 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 209,
-            "NZD": 259
-          }
-        },
-        {
-          "id": "45313861845131",
-          "title": "10 Tiers",
-          "match": "10 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 259,
-            "NZD": 309
-          }
-        }
-      ]
-    },
-    {
-      "handle": "foldable-brown-shoe-box-6-10-tiers",
-      "title": "Brown Foldable Shoe Box with Transparent Panels 6-10 Tiers",
-      "image": "assets/www.antboxstorage.com/cdn/shop/files/brown-foldable-shoe-box-with-transparent-panels-6-10-tiers-foldable-shoe-box-stackable-shoe-organizer-antbox-storage-6480466__82a2fbd1.jpg",
-      "variants": [
-        {
-          "id": "45312818905227",
-          "title": "6 Tiers",
-          "match": "6 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 169,
-            "NZD": 199
-          }
-        },
-        {
-          "id": "45312818937995",
-          "title": "8 Tiers",
-          "match": "8 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 209,
-            "NZD": 259
-          }
-        },
-        {
-          "id": "45312818970763",
-          "title": "10 Tiers",
-          "match": "10 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 259,
-            "NZD": 309
-          }
-        }
-      ]
-    },
-    {
       "handle": "foldable-clear-shoe-box-4-10-tiers",
       "title": "Clear Foldable Shoe Box with Transparent Panels 4-10 Tiers",
       "image": "assets/www.antboxstorage.com/cdn/shop/files/clear-foldable-shoe-box-with-transparent-panels-4-10-tiers-shoe-box-antbox-storage-4483792__82a2fbd1.jpg",
@@ -278,55 +236,6 @@
           "example_prices": {
             "AUD": 259,
             "NZD": 309
-          }
-        }
-      ]
-    },
-    {
-      "handle": "foldable-shoe-organizer-6-10-tiers",
-      "title": "Foldable Stackable Shoe Organiser 6-10 Tiers with Doors",
-      "image": "assets/www.antboxstorage.com/cdn/shop/files/foldable-stackable-shoe-organizer-6-10-tiers-with-doors-shoe-box-antbox-storage-2924732__82a2fbd1.jpg",
-      "variants": [
-        {
-          "id": "45277574365323",
-          "title": "6 Tiers",
-          "match": "6 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 119,
-            "NZD": 149
-          }
-        },
-        {
-          "id": "45277574398091",
-          "title": "8 Tiers",
-          "match": "8 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 149,
-            "NZD": 179
-          }
-        },
-        {
-          "id": "45277574430859",
-          "title": "10 Tiers",
-          "match": "10 Tiers",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 169,
-            "NZD": 199
           }
         }
       ]
@@ -406,48 +315,6 @@
           "available": true,
           "prices": {
             "AUD": 499,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 379,
-            "NZD": 459
-          }
-        },
-        {
-          "id": "49094584369291",
-          "title": "Black / 1 Pack (1 air pump included)",
-          "match": "Black / 1 Pack Essential(1 air pump included)",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 149,
-            "NZD": 179
-          }
-        },
-        {
-          "id": "49094584402059",
-          "title": "Black / 2 Pack (1 air pump included)",
-          "match": "Black / 2 Pack Most Popular ⭐(1 air pump included)",
-          "available": true,
-          "prices": {
-            "AUD": null,
-            "NZD": null
-          },
-          "example_prices": {
-            "AUD": 239,
-            "NZD": 289
-          }
-        },
-        {
-          "id": "49094584434827",
-          "title": "Black / 4 Pack (1 air pump included)",
-          "match": "Black / 4 Pack Best Value 🔥(1 air pump included)",
-          "available": true,
-          "prices": {
-            "AUD": null,
             "NZD": null
           },
           "example_prices": {

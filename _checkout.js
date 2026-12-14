@@ -10,6 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const { sourceJsonText } = require('./_productsource.js');
+const { adjustProduct } = require('./_storefront.js');
 
 const ROOT = __dirname;
 const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'locale.json'), 'utf8'));
@@ -67,7 +68,7 @@ function buildCatalogue() {
   const byHandle = new Map();
   const warnings = [];
   for (const f of fs.readdirSync(path.join(ROOT, 'products')).filter((x) => x.endsWith('.html')).sort()) {
-    const p = productFromPage(path.join(ROOT, 'products', f));
+    const p = adjustProduct(productFromPage(path.join(ROOT, 'products', f)));
     if (!p || !p.variants.length || byHandle.has(p.handle)) continue; // alias URLs share a canonical handle
     // a product with a real price shows that instead (_realprices.js), so only example prices are checked
     if (p.shownAud != null && realAud(p.variants[0].id) == null && local(p.variants[0].usd).AUD !== p.shownAud) warnings.push(`${p.handle}: page shows A$${p.shownAud}, catalogue A$${local(p.variants[0].usd).AUD}`);

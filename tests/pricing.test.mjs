@@ -9,10 +9,13 @@ const P = require("../checkout/pricing.js");
 const products = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url)));
 const shipping = JSON.parse(readFileSync(new URL("../data/shipping.json", import.meta.url)));
 const clone = (o) => JSON.parse(JSON.stringify(o));
-const ctx = (over = {}) => ({ products, shipping, allowExamples: true, ...over });
+const withUnpriced = (p) => ({ ...p, products: [...p.products, UNPRICED_PRODUCT] });
+const ctx = (over = {}) => ({ products: withUnpriced(products), shipping, allowExamples: true, ...over });
 const CAB7 = "45151299797131"; // 8 Tier Shoe Cabinet, 7 Tiers: real price A$439 (prices.json); example A$329 / NZ$399
 const MIRROR = "trifold-led-makeup-mirror:pink"; // real price A$179
-const UNPRICED = "45313861746827"; // Double Row Shoe Box, 4 Tiers: example price only, A$139
+// an option with only an example price (none of the store's options is like that any more)
+const UNPRICED = "test-unpriced:one";
+const UNPRICED_PRODUCT = { handle: "test-unpriced", title: "Test item", image: null, variants: [{ id: UNPRICED, title: "One", match: "One", available: true, prices: { AUD: null, NZD: null }, example_prices: { AUD: 139, NZD: 169 } }] };
 const variant = (p, id) => p.products.flatMap((x) => x.variants).find((v) => v.id === id);
 const REAL = JSON.parse(readFileSync(new URL("../prices.json", import.meta.url))).AUD;
 

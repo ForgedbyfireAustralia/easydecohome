@@ -464,3 +464,72 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* Product cards with options (category pages, About Us): the theme asked Shopify's server for each
+   picked option, which a static site doesn't have, so the price and button never changed. Here the
+   card answers from data/products.json: an "Add to cart - A$…" button with the picked option's price
+   and the right item in the form. The option the card was built with starts selected. */
+(function () {
+  'use strict';
+  var me = document.currentScript;
+  if (!me || !window.fetch || !document.querySelector('quick-buy')) return;
+  var ROOT = new URL('../', me.src).href;
+  var INDEX = null;
+  function fmt(n) { return 'A$' + n.toLocaleString('en-AU', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
+  function productOf(qb) {
+    if (qb._abProduct) return qb._abProduct;
+    var hid = qb.querySelector('form input[name="id"]');
+    var hit = hid && INDEX[hid.value];
+    return (qb._abProduct = hit ? hit.product : null);
+  }
+  function sync(qb) {
+    var p = INDEX && productOf(qb);
+    if (!p) return;
+    var picked = [].map.call(qb.querySelectorAll('input.product-variant__input:checked'), function (i) { return i.value; }).join(' / ');
+    var v = p.variants.find(function (x) { return x.match === picked; }) || (p.variants.length === 1 ? p.variants[0] : null);
+    var btn = qb.querySelector('[data-js-product-add-to-cart]');
+    var label = btn && btn.querySelector('[data-js-product-add-to-cart-text]');
+    var hid = qb.querySelector('form input[name="id"]');
+    if (!btn || !label || !hid) return;
+    var n = v && (v.prices && typeof v.prices.AUD === 'number' ? v.prices.AUD : (v.example_prices || {}).AUD);
+    if (!v || typeof n !== 'number') { label.textContent = 'Choose an option'; btn.classList.add('disabled'); return; }
+    hid.value = v.id;
+    if (v.available === false) { label.textContent = 'Sold out'; btn.classList.add('disabled'); }
+    else { label.textContent = 'Add to cart - ' + fmt(n); btn.classList.remove('disabled'); btn.removeAttribute('disabled'); }
+    // the card's own price stays as built ("From" the lowest price when options differ)
+  }
+  // the theme's own handler would ask Shopify and fail: the card is handled here instead
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t.matches || !t.matches('quick-buy input.product-variant__input')) return;
+    e.stopPropagation();
+    sync(t.closest('quick-buy'));
+  }, true);
+  fetch(ROOT + 'data/products.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (cat) {
+    INDEX = {};
+    cat.products.forEach(function (p) { p.variants.forEach(function (v) { INDEX[v.id] = { product: p, variant: v }; }); });
+    document.querySelectorAll('quick-buy').forEach(function (qb) {
+      var hid = qb.querySelector('form input[name="id"]');
+      var hit = hid && INDEX[hid.value];
+      if (!hit) return;
+      if (!qb.querySelector('input.product-variant__input:checked')) {
+        String(hit.variant.match || '').split(' / ').forEach(function (part) {
+          var inp = [].find.call(qb.querySelectorAll('input.product-variant__input'), function (i) { return i.value === part; });
+          if (inp) inp.checked = true;
+        });
+      }
+      sync(qb);
+      // the theme sets a card up again when it scrolls into view and resets the button: put it back
+      var btn = qb.querySelector('[data-js-product-add-to-cart]');
+      if (btn && window.MutationObserver) {
+        var busy = false;
+        new MutationObserver(function () {
+          if (busy) return;
+          busy = true;
+          sync(qb);
+          setTimeout(function () { busy = false; }, 0);
+        }).observe(btn, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['class', 'disabled'] });
+      }
+    });
+  }).catch(function () { /* cards keep their built price */ });
+})();

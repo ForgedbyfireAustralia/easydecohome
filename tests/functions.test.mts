@@ -8,11 +8,16 @@ import webhook from "../netlify/functions/airwallex-webhook.mts";
 import { resetTokenCache } from "../netlify/lib/airwallex.mts";
 import { useStores, type KV } from "../netlify/lib/orders.mts";
 import { setSmtpTransportFactory } from "../netlify/lib/email.mts";
+import catalogue from "../data/products.json" with { type: "json" };
 
 const AWX = "https://awx.test";
 const SECRET = "whsec_test_only";
 const CAB7 = "45151299797131"; // real price A$439 (prices.json)
-const UNPRICED = "45313861746827"; // Double Row Shoe Box, 4 Tiers: example price only (A$139)
+// an option with only an example price (none of the store's options is like that any more)
+const UNPRICED = "test-unpriced:one";
+const UNPRICED_PRODUCT = { handle: "test-unpriced", title: "Test item", image: null, variants: [{ id: UNPRICED, title: "One", match: "One", available: true, prices: { AUD: null, NZD: null }, example_prices: { AUD: 139, NZD: 169 } }] };
+// create-payment reads this same module, so the test item is visible to it
+(catalogue as { products: unknown[] }).products.push(UNPRICED_PRODUCT);
 const MIRROR = "trifold-led-makeup-mirror:pink"; // real price A$179
 let stores: Map<string, Map<string, any>>;
 let calls: { url: string; body: any; headers: Record<string, string> }[];

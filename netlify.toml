@@ -3,6 +3,55 @@
   functions = "netlify/functions"
 
 # build scripts, configs and tests are not part of the site
+# products and collections the store no longer sells (storefront.json, 14 Dec 2026)
+[[redirects]]
+  from = "/products/double-row-shoe-box-4-10-layers"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/double-row-shoe-box-4-10-layers.html"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/foldable-shoe-organizer-6-10-tiers"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/foldable-shoe-organizer-6-10-tiers.html"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/foldable-brown-shoe-box-6-10-tiers"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/foldable-brown-shoe-box-6-10-tiers.html"
+  to = "/collections/foldable-shoe-box"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collections/trendy-double-column-boots-bags-cabinet"
+  to = "/collections/foldable-shoe-cabinets"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collections/trendy-double-column-boots-bags-cabinet.html"
+  to = "/collections/foldable-shoe-cabinets"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/_*"
   to = "/404.html"
