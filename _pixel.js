@@ -1,4 +1,4 @@
-// Meta Pixel (owner's code, 14 Dec 2026) in the <head> of every page: PageView on each page load.
+// Meta Pixel (owner's dataset "Easy Deco Home - website") and Meta's domain-verification tag in the <head> of every page.
 // Idempotent: the block between the markers is replaced, never added twice. Run by _clean.js last;
 // or directly: node _pixel.js
 'use strict';
@@ -6,10 +6,14 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = __dirname;
-const PIXEL_ID = '2750092845331950';
+// dataset "Easy Deco Home - website", made 14 Dec 2026 (replaces 2750092845331950)
+const PIXEL_ID = '1528377512477096';
+// Business settings > Domains > easydecohome.com.au: verification by meta tag in the home page <head>
+const DOMAIN_VERIFICATION = 'yh7oa7zv0g794e5dwj784l0rnc05eq';
 const START = '<!-- Meta Pixel Code -->';
 const END = '<!-- End Meta Pixel Code -->';
 const BLOCK = `${START}
+<meta name="facebook-domain-verification" content="${DOMAIN_VERIFICATION}" />
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
