@@ -103,3 +103,6 @@ require('./_reviews.js');
 // and finally: old-store traces in page data, comments and descriptions, canonical links, and the
 // collection filters' starting values (_scrub.js)
 require('./_scrub.js');
+
+// the owner's Meta Pixel in every page's <head> (_pixel.js)
+require('./_pixel.js');
