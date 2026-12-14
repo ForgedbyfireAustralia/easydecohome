@@ -103,8 +103,10 @@
       var id = variantFromForm(form), it = id && INDEX[id];
       if (!it) { toast("This product isn't available to buy here yet."); return; }
       if (it.variant.available === false) { toast(it.product.title + ' is sold out.'); return; }
-      add(id, qtyFromForm(form));
+      var qty = qtyFromForm(form);
+      add(id, qty);
       openDrawer(id);
+      trackAdd(id, qty);
     });
   }
   document.addEventListener('submit', function (e) {
@@ -123,9 +125,52 @@
 
   /* for the generated product pages (trifold mirror) */
   window.ABCart = {
-    add: function (id, q) { return ready.then(function () { if (!INDEX[id]) { toast("This product isn't available to buy here yet."); return false; } add(id, q || 1); openDrawer(id); return true; }); },
+    add: function (id, q) { return ready.then(function () { if (!INDEX[id]) { toast("This product isn't available to buy here yet."); return false; } add(id, q || 1); openDrawer(id); trackAdd(id, q || 1); return true; }); },
     open: function () { openDrawer(); },
   };
+
+  /* ---------- Meta Pixel shopping events (the pixel itself is in every page's <head>: _pixel.js) ----------
+     Products are identified by their handle, values are what the shopper is charged (delivery not
+     included), in the region currency. Purchase carries the order number as its event id, so Meta
+     counts it once, and fires only for real payments (not sandbox or preview test orders). */
+  function track(ev, data, eventId) {
+    if (typeof window.fbq !== 'function') return;
+    try { if (eventId) window.fbq('track', ev, data, { eventID: eventId }); else window.fbq('track', ev, data); } catch (e) { /* never block the shop */ }
+  }
+  function pixelData(lines, currency, value) {
+    var ids = [];
+    lines.forEach(function (l) { if (ids.indexOf(l.handle) === -1) ids.push(l.handle); });
+    return {
+      content_type: 'product', content_ids: ids, currency: currency, value: value,
+      contents: lines.map(function (l) { return { id: l.handle, quantity: l.qty, item_price: l.unit }; }),
+      num_items: lines.reduce(function (n, l) { return n + l.qty; }, 0),
+    };
+  }
+  function trackAdd(id, q) {
+    var r = PX.quote({ country: country().code, items: [{ id: id, q: q }] }, ctx());
+    if (r.ok && r.lines.length) track('AddToCart', pixelData(r.lines, r.currency, r.lines[0].amount));
+  }
+  function trackView() {
+    var it = null, hid = $('product-page form[action$="/cart/add"] input[name="id"]');
+    if (hid && INDEX[hid.value]) it = INDEX[hid.value];
+    else {
+      var m = location.pathname.match(/\/products\/([^\/?#]+?)(?:\.html)?$/);
+      var p = m && CAT.products.find(function (x) { return x.handle === m[1]; });
+      if (p) it = { product: p, variant: p.variants[0] };
+    }
+    if (!it) return;
+    var r = PX.quote({ country: country().code, items: [{ id: it.variant.id, q: 1 }] }, ctx());
+    var data = { content_type: 'product', content_ids: [it.product.handle], content_name: it.product.title };
+    if (r.ok) { data.value = r.lines[0].amount; data.currency = r.currency; }
+    track('ViewContent', data);
+  }
+  var PENDING = 'store-px-order';
+  function trackPurchase(o) {
+    if (!o || o.mode === 'test' || o.sandbox || !o.no) return;
+    var flag = 'store-px-sent-' + o.no;
+    try { if (localStorage.getItem(flag)) return; localStorage.setItem(flag, '1'); } catch (e) { /* track anyway */ }
+    track('Purchase', pixelData(o.lines || [], o.currency, o.total), o.no);
+  }
 
   function toast(msg) {
     var t = $('.abc-toast');
@@ -316,7 +361,9 @@
           renderCheckout(); showErr(data ? data.error : "We couldn't reach the payment service. Check your connection and try again."); return;
         }
         if (!res.ok) { renderCheckout(); showErr(data.error || 'Something went wrong. Please try again.'); return; }
-        co.pay = Object.assign({ mode: 'awx' }, data); renderCheckout();
+        co.pay = Object.assign({ mode: 'awx' }, data);
+        try { sessionStorage.setItem(PENDING, JSON.stringify({ mode: 'paid', no: data.orderId, sandbox: data.env === 'demo', lines: data.lines, total: data.amount, currency: data.currency })); } catch (e) { /* ignore */ }
+        renderCheckout();
       });
   }
   var awxReady = null;
@@ -357,7 +404,7 @@
     var q = quoteNow();
     finish({ mode: 'test', no: 'TEST-' + String(Date.now()).slice(-6), lines: q.lines, freight: q.freight, total: q.total, currency: q.currency, email: co.email });
   }
-  function finish(o) { co.order = o; dropPayment(); save([]); window.scrollTo(0, 0); }
+  function finish(o) { co.order = o; trackPurchase(o); dropPayment(); save([]); window.scrollTo(0, 0); }
   function renderDone(root) {
     var o = co.order, cur = o.currency;
     root.innerHTML = '<div class="abc-done"><span class="abc-tick" aria-hidden="true">&#10003;</span><h1>' + (o.mode === 'test' ? 'Test order ' + esc(o.no) + ' placed' : 'Thanks, order ' + esc(o.no) + ' is paid') + '</h1>' +
@@ -371,6 +418,7 @@
   function showReturn() {
     var root = $('[data-ab-checkout]'); if (!root) return false;
     var id = new URLSearchParams(location.search).get('order'); if (!id || location.hash !== '#paid') return false;
+    try { var po = JSON.parse(sessionStorage.getItem(PENDING) || 'null'); if (po && po.no === id) trackPurchase(po); } catch (e) { /* ignore */ }
     root.innerHTML = '<div class="abc-done"><span class="abc-tick" aria-hidden="true">&#10003;</span><h1>Thanks, we\'ve got order ' + esc(id) + '</h1><p>We\'re confirming your payment with Airwallex and will email you as soon as it\'s through. If the payment didn\'t go through, your cart is still saved so you can try again.</p><a class="abc-btn" href="' + ROOT + 'index.html">Back to the shop</a></div>';
     try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
     return true;
@@ -381,7 +429,13 @@
   ready.then(function () {
     badge();
     renderCartPage();
-    if (!showReturn()) renderCheckout();
+    var returned = showReturn();
+    if (!returned) renderCheckout();
+    if (/\/products\//.test(location.pathname)) trackView();
+    if (!returned && $('[data-ab-checkout]') && known().length) {
+      var q = quoteNow();
+      if (q.ok) track('InitiateCheckout', pixelData(q.lines, q.currency, q.total));
+    }
   }).catch(function () {
     var root = $('[data-ab-checkout]') || $('[data-ab-cartpage]');
     if (root) root.innerHTML = '<p class="abc-err">We couldn\'t load the product list. Refresh the page to try again.</p>';
