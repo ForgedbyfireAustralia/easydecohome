@@ -93,7 +93,34 @@ test("create-payment charges the server-side total, not anything the browser sen
   assert.equal(saved.status, "pending");
   assert.equal(saved.intentId, "int_" + out.orderId);
   assert.equal(saved.total, expected);
-  assert.equal(saved.consumerLaw, "the Australian Consumer Law");
+  assert.equal(saved.consumerLaw, "consumer law");
+});
+
+test("create-payment forces 3D Secure on card payments", async () => {
+  const r = await post(createPayment, order());
+  assert.equal(r.status, 200);
+  const [intent] = awxCalls();
+  assert.deepEqual(intent.body.payment_method_options, { card: { three_ds_action: "FORCE_3DS" } });
+});
+
+test("if Airwallex refuses forced 3D Secure, the payment is still created without it", async () => {
+  const real = globalThis.fetch;
+  let refused = 0;
+  globalThis.fetch = (async (input: any, init: any = {}) => {
+    const body = init.body ? JSON.parse(init.body) : null;
+    if (String(input).endsWith("/payment_intents/create") && body?.payment_method_options) {
+      refused++;
+      calls.push({ url: String(input), body, headers: init.headers || {} });
+      return new Response(JSON.stringify({ code: "validation_error", message: "three_ds_action not allowed" }), { status: 400 });
+    }
+    return real(input, init);
+  }) as typeof fetch;
+  const r = await post(createPayment, order());
+  assert.equal(r.status, 200);
+  assert.equal(refused, 1);
+  const tries = awxCalls();
+  assert.equal(tries.length, 2);
+  assert.equal(tries[1].body.payment_method_options, undefined);
 });
 
 test("create-payment rejects a stale browser total without calling Airwallex", async () => {
@@ -164,7 +191,7 @@ test("webhook marks paid, emails customer and supplier once, and ignores the dup
   assert.equal(sent.length, 2);
   assert.deepEqual(sent[0].body.to, ["sam@example.com"]);
   assert.match(sent[0].body.subject, new RegExp(orderId));
-  assert.match(sent[0].body.text, /Australian Consumer Law/);
+  assert.match(sent[0].body.text, /Your rights under consumer law are not affected/);
   assert.match(sent[0].body.text, /Trifold LED Makeup Mirror \(Pink\)/);
   assert.deepEqual(sent[1].body.to, ["supplier@example.com"]);
   assert.match(sent[1].body.text, /SANDBOX TEST/);

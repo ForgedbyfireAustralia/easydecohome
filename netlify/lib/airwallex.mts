@@ -63,7 +63,21 @@ export interface Intent {
   status: string;
 }
 
+/** Every card payment asks for the cardholder's 3D Secure check (the store's pre-order page promises it).
+ * Forcing 3DS can be a feature Airwallex has to switch on for the account: if the intent is refused
+ * with it (a 400), the intent is created again without it so checkout keeps working, and a warning
+ * is logged so the account setting can be fixed. */
 export async function createPaymentIntent(input: IntentInput): Promise<Intent> {
+  try {
+    return await postIntent(input, true);
+  } catch (e) {
+    if (!(e instanceof AirwallexError) || e.status !== 400) throw e;
+    console.warn(`create-payment: forced 3D Secure refused (${e.code || "400"}); created without it. Ask Airwallex to enable force 3DS.`);
+    return postIntent(input, false);
+  }
+}
+
+async function postIntent(input: IntentInput, force3ds: boolean): Promise<Intent> {
   const t = await token();
   const r = await fetch(`${apiBase()}/api/v1/pa/payment_intents/create`, {
     method: "POST",
@@ -75,6 +89,7 @@ export async function createPaymentIntent(input: IntentInput): Promise<Intent> {
       merchant_order_id: input.merchantOrderId,
       return_url: input.returnUrl,
       metadata: input.metadata,
+      ...(force3ds ? { payment_method_options: { card: { three_ds_action: "FORCE_3DS" } } } : {}),
     }),
   });
   const body = (await r.json().catch(() => ({}))) as Partial<Intent> & { code?: string; message?: string };

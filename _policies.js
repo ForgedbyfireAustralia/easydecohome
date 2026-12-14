@@ -46,8 +46,8 @@ function mainHtml(k) {
   <div class="abx-legal__layout">
     <article class="abx-legal__doc">
       <h1>${p.title}</h1>
-      <p class="abx-legal__meta">${p.meta}</p>
-${bodyHtml(p.body)}
+${p.meta ? `      <p class="abx-legal__meta">${p.meta}</p>
+` : ""}${bodyHtml(p.body)}
     </article>
     <aside class="abx-legal__aside" aria-labelledby="abx-legal-nav">
       <h2 id="abx-legal-nav">Store policies</h2>

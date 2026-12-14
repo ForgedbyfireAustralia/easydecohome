@@ -10,7 +10,7 @@
       "currency": "AUD",
       "freight_per_order": 0,
       "example_freight_per_order": null,
-      "lead_time": "4–8 weeks",
+      "lead_time": "2–4 weeks",
       "region_label": "State or territory",
       "regions": [
         "ACT",
@@ -23,7 +23,7 @@
         "WA"
       ],
       "postcode_pattern": "^\\d{4}$",
-      "consumer_law": "the Australian Consumer Law"
+      "consumer_law": "consumer law"
     }
   ]
 }

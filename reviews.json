@@ -1,0 +1,28 @@
+{
+  "_readme": "Review moderation for the Judge.me reviews copied with the old store's product pages (owner's review checklist, 14 Dec 2026, Part C). _reviews.js applies it on every build: listed reviews are removed (by the first 8 characters of their review id), repeated copies of the same review are removed, Amazon-hosted review photos are removed, and apostrophes lost to bad encoding are restored. The star badge, review count and rating then come from the reviews that remain. Rebuild with: node _clean.js",
+  "remove": {
+    "7c7452d5": "C1 names another brand (\"…shoe organiser is amazing…\", originally Antbox)",
+    "757d43cd": "C1 names another brand (\"these ant boxes\")",
+    "5d43dbaa": "C1 names another brand (\"these ant boxes\")",
+    "dce12c07": "C1 names another brand in its title (originally \"Antbox sturdiness\")",
+    "e31c735d": "C1 names another brand in its title (originally \"Antbox sturdiness\")",
+    "cb6381e7": "C1 names another brand in its title (originally \"Antbox sturdiness\")",
+    "50531a7f": "C1 names another brand (\"Duoran Foldable Vacuum Compression Storage Box\")",
+    "704c2eb9": "C1 names another brand (\"Duoran 8 Pack vacuum storage bags\")",
+    "8cbc9865": "C1 + C2: titled \"Duoran\", text in Spanish (\"Excelente producto\")",
+    "5210795f": "C1 names other retailers (Temu, AliExpress)",
+    "1b4764ee": "C2 Spanish (\"El artículos llegó dañado de una puerta\")",
+    "72ac110b": "C2 + C5: Portuguese, \"Saco viagem / Bommmmm\"",
+    "88bee5fc": "C2 + C3: \"Excelente\", garbled \"10��10��\"",
+    "7cf4e2e5": "C2 + C3: \"Excelente\", garbled \"10��10��\"",
+    "db9d3940": "C3 garbled title (\"Best box ??\")",
+    "94506c60": "C3 garbled title (\"Best box ??\")",
+    "09088c1b": "C4 US locations (Texas, Arizona, Honda CR-V)",
+    "ee3e60b8": "C4 US locations (Texas, Arizona, Honda CR-V)",
+    "263c4846": "C5 emoji only (👍)",
+    "9f5bd8ad": "C5 filler (\"…lolol!!!\")"
+  },
+  "removeDuplicates": true,
+  "removeAmazonPhotos": true,
+  "repairApostrophes": true
+}

@@ -11,11 +11,11 @@
   "_nzShipping": "Set a number (e.g. 29) to show 'Flat-rate NZ$29 shipping to New Zealand'; null shows 'Flat-rate shipping to New Zealand' without an amount.",
   "copy": {
     "shipping": {
-      "au": "Delivery in 4–8 weeks",
+      "au": "Delivery in 2–4 weeks",
       "nz": "Flat-rate shipping to New Zealand"
     },
     "shippingShort": {
-      "au": "4–8 week delivery",
+      "au": "2–4 week delivery",
       "nz": "Flat-rate NZ shipping"
     },
     "returns": {
@@ -132,7 +132,7 @@
     ],
     [
       "Shipping within the United States\\.",
-      "Made to order, with delivery Australia-wide in an estimated 4–8 weeks."
+      "Made to order, with delivery Australia-wide in an estimated 2–4 weeks."
     ],
     [
       "Easy Deco Home in the United States",
@@ -196,11 +196,11 @@
     ],
     [
       "Free shipping Australia-wide; flat-rate shipping to New Zealand\\.",
-      "Made to order, with delivery Australia-wide in an estimated 4–8 weeks."
+      "Made to order, with delivery Australia-wide in an estimated 2–4 weeks."
     ],
     [
       "We offer free shipping on Australian orders and a 30-day free return policy\\.",
-      "Products are made to order and delivered Australia-wide in an estimated 4–8 weeks, and you can cancel any time before dispatch for a full refund."
+      "Products are made to order and delivered Australia-wide in an estimated 2–4 weeks, and you can cancel any time before dispatch for a full refund."
     ],
     [
       "✔ 30-day hassle-free return policy\\.",
@@ -293,7 +293,7 @@
       "$1re$2"
     ]
   ],
-  "_copy": "Matches the store policies (policies.json, 2026-12-06): made to order, 4–8 week delivery, full refund if cancelled before dispatch, no change-of-mind returns after dispatch, GST status not yet confirmed. NZ shipping is still listed although the Shipping policy says Australia only: owner to decide.",
+  "_copy": "Matches the store policies (policies.json): made to order, 2–4 week delivery, full refund if cancelled before dispatch, no change-of-mind returns after dispatch, GST status not yet confirmed. Australia only (newZealand: false). Delivery window updated to 2–4 weeks from the owner's corrected copy, 14 Dec 2026.",
   "_legacyCopy": "Old AU wording of each copy key, so region spans written before data-k existed are re-rendered with the current copy.",
   "legacyCopy": {
     "Free shipping Australia-wide": "shipping",
