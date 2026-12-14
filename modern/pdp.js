@@ -91,6 +91,19 @@
       });
     }
     page.addEventListener('change', function (e) { if (e.target.matches && e.target.matches('input.product-variant__input')) setTimeout(sync, 0); });
+    // For the store's original options the theme also reloads the page to redraw its price block,
+    // and that copy carries the page's starting price: whenever it redraws, put the picked price back.
+    if (window.MutationObserver) {
+      var queued = false;
+      var mo = new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; sync(); });
+      });
+      [page, document.querySelector('.sticky-add-to-cart')].forEach(function (el) {
+        if (el) mo.observe(el, { childList: true, subtree: true, characterData: true });
+      });
+    }
     sync();
   }).catch(function () { /* prices stay as built */ });
 })();
