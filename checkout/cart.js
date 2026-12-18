@@ -292,7 +292,7 @@
     var cur = country().currency, q = quoteNow(), p = co.pay && co.pay.mode === 'awx' ? co.pay : null;
     return '<aside class="abc-cosum"><h2>Order summary</h2><ul class="abc-lines">' + known().map(function (l) { return lineHTML(l, false); }).join('') + '</ul>' +
       (p ? '<div class="abc-sum"><div class="abc-sum__row"><span>Subtotal</span><span>' + money(p.subtotal, p.currency) + '</span></div><div class="abc-sum__row"><span>Delivery</span><span>' + (p.freight === 0 ? 'Free' : money(p.freight, p.currency)) + '</span></div><div class="abc-sum__row abc-sum__total"><span>Total</span><span>' + money(p.amount, p.currency) + ' <small>' + esc(p.currency) + '</small></span></div></div>' : totalsHTML(q, cur)) +
-      '<p class="abc-note">Sold by ' + ph(SHIP.seller) + '.</p>' + (paying ? '' : '<a class="abc-link" href="' + ROOT + 'cart.html">Edit cart</a>') + '</aside>';
+      (paying ? '' : '<a class="abc-link" href="' + ROOT + 'cart.html">Edit cart</a>') + '</aside>';
   }
   function renderCheckout() {
     var root = $('[data-ab-checkout]'); if (!root || !CAT) return;
@@ -383,7 +383,17 @@
         intent_id: p.intentId, client_secret: p.clientSecret, currency: p.currency,
         methods: ['card', 'applepay', 'googlepay'],
         applePayRequestOptions: { countryCode: SHIP.merchant_country, buttonType: 'buy' },
-        googlePayRequestOptions: { countryCode: SHIP.merchant_country, merchantInfo: { merchantName: document.title.split('|').pop().trim() }, buttonType: 'buy' },
+        googlePayRequestOptions: { countryCode: SHIP.merchant_country, merchantInfo: { merchantName: document.title.split('|').pop().trim() }, buttonType: 'buy', buttonColor: 'black', buttonSizeMode: 'fill' },
+        /* match the site: ink Pay button (Airwallex's default is purple), ink focus borders */
+        appearance: {
+          mode: 'light',
+          variables: { colorBrand: '#161514', colorText: '#161514', colorBackground: '#ffffff' },
+          rules: {
+            '.Button': { backgroundColor: '#161514', color: '#ffffff', borderRadius: '999px', minHeight: '52px', fontWeight: '600' },
+            '.Button:hover': { backgroundColor: '#2a2825' },
+            '.Input': { borderRadius: '10px' },
+          },
+        },
       });
     }).then(function (el) {
       if (!el) return;
