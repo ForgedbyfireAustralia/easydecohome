@@ -5,7 +5,7 @@
 // (default: the ORDER_FROM_EMAIL address), SMTP_PASSWORD (a Zoho app-specific password; a secret).
 // If nothing is set, sending is skipped and the order is still marked paid. Ported from Easy Deco Home.
 import nodemailer from "nodemailer";
-import { BRAND, DOMAIN, SELLER, env } from "./env.mts";
+import { BRAND, DOMAIN, env } from "./env.mts";
 import type { Order } from "./orders.mts";
 
 export function emailConfigured(): boolean {
@@ -56,7 +56,7 @@ export function customerEmail(o: Order) {
     "",
     `Delivery usually takes ${o.leadTime}; we'll email tracking once it's on its way.`,
     "",
-    `Sold by ${SELLER}. Your rights under ${o.consumerLaw} are not affected.`,
+    `Your rights under ${o.consumerLaw} are not affected.`,
     `${BRAND} · https://${DOMAIN}`,
   ].join("\n");
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.5;color:#222">
@@ -70,7 +70,7 @@ export function customerEmail(o: Order) {
 <tr><td></td><td><b>Total paid</b></td><td align="right"><b>${esc(money(o.total, o.currency))} ${esc(o.currency)}</b></td></tr></table>
 <p><b>Delivering to</b><br>${addressText(o).map(esc).join("<br>")}</p>
 <p>Delivery usually takes ${esc(o.leadTime)}; we'll email tracking once it's on its way.</p>
-<p style="color:#666;font-size:13px">Sold by ${esc(SELLER)}. Your rights under ${esc(o.consumerLaw)} are not affected.<br>${esc(BRAND)} · https://${esc(DOMAIN)}</p></div>`;
+<p style="color:#666;font-size:13px">Your rights under ${esc(o.consumerLaw)} are not affected.<br>${esc(BRAND)} · https://${esc(DOMAIN)}</p></div>`;
   return { to: o.customer.email, subject: `Order ${o.id} confirmed – ${BRAND}`, text, html };
 }
 
